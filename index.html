@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منظومة التفعيل الأسبوعي | المجلس الاستشاري الطلابي - جامعة الأميرة نورة</title>
+  <title>منظومة تفعيل مقرات المجلس الاستشاري الطلابي | جامعة الأميرة نورة بنت عبدالرحمن</title>
 
-  <!-- خطوط عربية رسمية وواضحة -->
+  <!-- خط Tajawal الرسمي -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,111 +18,109 @@
         extend: {
           colors: {
             pnu: {
-              teal: '#008489',
-              tealDark: '#005F63',
-              tealLight: '#E6F4F4',
-              gold: '#C5A059',
-              goldDark: '#9A742E',
-              goldLight: '#FBF6EC',
-              bg: '#F4F8F8',
-              surface: '#FFFFFF',
-              text: '#102A2C',
-              muted: '#526B6E',
-              border: '#D7E5E6'
+              dark: '#005F63',
+              brand: '#008287',
+              accent: '#00A3A8',
+              mint: '#F2F9F9',
+              gold: '#C59B27',
+              goldLight: '#FBF6E8',
+              border: '#D5E7E7',
+              text: '#0F2B2D',
+              muted: '#4E6B6D'
             }
           },
           fontFamily: {
-            sans: ['Tajawal', 'Cairo', 'sans-serif'],
-            display: ['Cairo', 'Tajawal', 'sans-serif']
+            sans: ['Tajawal', 'sans-serif']
           },
           boxShadow: {
-            card: '0 10px 28px -8px rgba(0, 95, 99, 0.09), 0 2px 6px -1px rgba(16, 42, 44, 0.04)',
-            soft: '0 4px 14px -2px rgba(0, 132, 137, 0.16)'
+            card: '0 10px 30px -10px rgba(0, 95, 99, 0.10), 0 2px 6px -1px rgba(0, 95, 99, 0.05)',
+            glow: '0 6px 18px -4px rgba(0, 130, 135, 0.25)'
           }
         }
       }
     };
   </script>
 
-  <!-- مكتبة ExcelJS لتصدير ملفات Excel (.xlsx) المنسقة -->
+  <!-- مكتبة ExcelJS لتصدير ملفات Excel منسقة -->
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 
   <style>
-    body {
-      font-family: 'Tajawal', 'Cairo', sans-serif;
-      background-color: #F4F8F8;
-      color: #102A2C;
+    * {
+      font-family: 'Tajawal', sans-serif;
     }
 
-    .table-scroll::-webkit-scrollbar {
+    body {
+      background-color: #F2F9F9;
+      color: #0F2B2D;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
       height: 8px;
       width: 8px;
     }
-    .table-scroll::-webkit-scrollbar-track {
-      background: #EDF4F4;
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #E5F2F2;
       border-radius: 9999px;
     }
-    .table-scroll::-webkit-scrollbar-thumb {
-      background: #9CC2C4;
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #8CC0C2;
       border-radius: 9999px;
     }
-    .table-scroll::-webkit-scrollbar-thumb:hover {
-      background: #008489;
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #008287;
     }
 
-    @keyframes modalAppear {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes fadeScale {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .animate-modal {
-      animation: modalAppear 0.2s ease-out forwards;
+    .modal-anim {
+      animation: fadeScale 0.2s ease-out forwards;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-pnu-bg text-pnu-text antialiased selection:bg-pnu-teal selection:text-white">
+<body class="min-h-screen flex flex-col bg-pnu-mint text-pnu-text antialiased selection:bg-pnu-brand selection:text-white">
 
-  <!-- الشريط العلوي -->
-  <header class="bg-gradient-to-l from-pnu-tealDark via-pnu-teal to-[#00999E] text-white shadow-md sticky top-0 z-30 border-b-2 border-pnu-gold">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+  <!-- الرأس الرسمي للمنظومة -->
+  <header class="bg-gradient-to-l from-pnu-dark via-pnu-brand to-pnu-accent text-white shadow-md sticky top-0 z-30 border-b-2 border-pnu-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-xl bg-white/15 border border-pnu-gold/75 flex items-center justify-center shadow-inner shrink-0">
-          <svg class="w-6 h-6 text-pnu-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        <!-- شعار أيقوني هندسي يمثل الهوية الأكاديمية -->
+        <div class="w-12 h-12 rounded-2xl bg-white/15 border border-pnu-gold/80 flex items-center justify-center shadow-inner shrink-0">
+          <svg class="w-7 h-7 text-[#F9DF96]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 8l10 5 10-5-10-5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 10.5v5.5c0 1.657 2.686 3 6 3s6-1.343 6-3v-5.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 9v6" />
           </svg>
         </div>
+
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-xs font-bold tracking-wide px-2.5 py-0.5 rounded-full bg-pnu-gold/20 text-[#F7E2B2] border border-pnu-gold/50">
-              جامعة الأميرة نورة بنت عبدالرحمن
-            </span>
-            <span id="supervisor-badge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-100 border border-emerald-300/50">
-              وضع الإشراف مفعّل
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-[#FDE8AC] border border-pnu-gold/50">
+              جامعة الأميرة نورة بنت عبدالرحمن • المجلس الاستشاري الطلابي
             </span>
           </div>
-          <h1 class="text-lg sm:text-xl font-extrabold mt-0.5 leading-snug">
-            منظومة التفعيل الأسبوعي — المجلس الاستشاري الطلابي
+          <h1 class="text-lg sm:text-2xl font-extrabold mt-1 tracking-tight leading-snug">
+            منظومة تفعيل مقرات المجلس الاستشاري الطلابي
           </h1>
+          <p class="text-xs sm:text-sm text-white/90 font-medium mt-0.5">
+            «نحو مشاركة طلابية منظمة وأثر مستمر»
+          </p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a href="#registration-section" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold bg-white/10 hover:bg-white/20 transition border border-white/20">
-          تسجيل ممثلة
-        </a>
-        <a href="#schedule-section" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-bold bg-white/10 hover:bg-white/20 transition border border-white/20">
-          الجدول الأسبوعي
-        </a>
-
+      <!-- زر دخول/خروج المشرفة -->
+      <div class="flex items-center gap-2.5">
         <button
-          id="supervisor-toggle-btn"
+          id="supervisor-header-btn"
           type="button"
-          onclick="handleSupervisorButtonClick()"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-extrabold bg-pnu-gold hover:bg-pnu-goldDark text-white shadow-soft transition cursor-pointer"
+          onclick="handleSupervisorHeaderClick()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-extrabold bg-pnu-gold hover:bg-[#B0871E] text-white shadow-glow transition cursor-pointer"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="supervisor-lock-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
-          <span id="supervisor-btn-text">دخول المشرفة</span>
+          <span id="supervisor-header-btn-label">دخول المشرفة</span>
         </button>
       </div>
     </div>
@@ -131,54 +129,57 @@
   <!-- المحتوى الرئيسي -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
 
-    <!-- بطاقات الإحصائيات -->
-    <section aria-label="ملخص الإحصائيات" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-pnu-surface rounded-2xl p-5 border border-pnu-border shadow-card flex items-center justify-between">
+    <!-- 1. بطاقات مؤشرات الأداء (KPI Dashboard) -->
+    <section aria-label="مؤشرات الأداء" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-5 border border-pnu-border shadow-card flex items-center justify-between">
         <div>
-          <p class="text-xs font-bold text-pnu-muted">إجمالي الممثلات المسجلات</p>
-          <p id="stat-total-reps" class="text-2xl sm:text-3xl font-extrabold text-pnu-tealDark mt-1">0</p>
-          <p class="text-xs text-pnu-muted mt-1">حسب الفلترة الحالية</p>
+          <p class="text-xs font-bold text-pnu-muted">إجمالي المسجلات</p>
+          <p id="kpi-total-count" class="text-3xl font-extrabold text-pnu-dark mt-1">0</p>
+          <p class="text-xs text-pnu-muted mt-1">ممثلة وصديقة في النظام</p>
         </div>
-        <div class="w-12 h-12 rounded-2xl bg-pnu-tealLight text-pnu-teal flex items-center justify-center shrink-0">
+        <div class="w-12 h-12 rounded-2xl bg-pnu-mint text-pnu-brand flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
         </div>
       </div>
 
-      <div class="bg-pnu-surface rounded-2xl p-5 border border-pnu-border shadow-card flex items-center justify-between">
+      <div class="bg-white rounded-2xl p-5 border border-pnu-border shadow-card flex items-center justify-between">
         <div>
-          <p class="text-xs font-bold text-pnu-muted">ساعات مقر العمادة</p>
-          <p id="stat-dean-hours" class="text-2xl sm:text-3xl font-extrabold text-pnu-teal mt-1">0.0</p>
-          <p class="text-xs text-pnu-muted mt-1">ساعة تفعيل مجدولة</p>
+          <p class="text-xs font-bold text-pnu-muted">عدد الممثلات</p>
+          <p id="kpi-reps-count" class="text-3xl font-extrabold text-pnu-brand mt-1">0</p>
+          <p class="text-xs text-pnu-muted mt-1">ممثلات الكليات المسجلات</p>
         </div>
-        <div class="w-12 h-12 rounded-2xl bg-pnu-tealLight text-pnu-tealDark flex items-center justify-center shrink-0">
+        <div class="w-12 h-12 rounded-2xl bg-[#E1F3F3] text-pnu-dark flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
           </svg>
         </div>
       </div>
 
-      <div class="bg-pnu-surface rounded-2xl p-5 border border-pnu-border shadow-card flex items-center justify-between">
+      <div class="bg-white rounded-2xl p-5 border border-pnu-border shadow-card flex items-center justify-between">
         <div>
-          <p class="text-xs font-bold text-pnu-muted">ساعات مقر خدمات A4</p>
-          <p id="stat-a4-hours" class="text-2xl sm:text-3xl font-extrabold text-pnu-goldDark mt-1">0.0</p>
-          <p class="text-xs text-pnu-muted mt-1">ساعة تفعيل مجدولة</p>
+          <p class="text-xs font-bold text-pnu-muted">عدد الصديقات</p>
+          <p id="kpi-friends-count" class="text-3xl font-extrabold text-pnu-gold mt-1">0</p>
+          <p class="text-xs text-pnu-muted mt-1">تفعيل خدمات A4</p>
         </div>
-        <div class="w-12 h-12 rounded-2xl bg-pnu-goldLight text-pnu-goldDark border border-pnu-gold/30 flex items-center justify-center shrink-0">
+        <div class="w-12 h-12 rounded-2xl bg-pnu-goldLight text-pnu-gold border border-pnu-gold/30 flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
         </div>
       </div>
 
-      <div class="bg-pnu-surface rounded-2xl p-5 border border-pnu-border shadow-card flex items-center justify-between">
+      <div class="bg-white rounded-2xl p-5 border border-pnu-border shadow-card flex items-center justify-between">
         <div>
-          <p class="text-xs font-bold text-pnu-muted">إجمالي الساعات الكلي</p>
-          <p id="stat-total-hours" class="text-2xl sm:text-3xl font-extrabold text-pnu-tealDark mt-1">0.0</p>
-          <p id="cloud-status-text" class="text-xs font-bold text-emerald-700 mt-1">الربط السحابي نشط (Power Automate)</p>
+          <p class="text-xs font-bold text-pnu-muted">إجمالي الساعات المعتمدة والمجدولة</p>
+          <div class="flex items-baseline gap-2 mt-1">
+            <p id="kpi-total-hours" class="text-3xl font-extrabold text-pnu-dark">0.0</p>
+            <span class="text-xs font-bold text-pnu-brand">(<span id="kpi-approved-hours">0.0</span> معتمدة)</span>
+          </div>
+          <p class="text-xs text-pnu-muted mt-1">مجموع ساعات العمادة و A4</p>
         </div>
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pnu-teal to-pnu-tealDark text-white flex items-center justify-center shrink-0">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pnu-brand to-pnu-dark text-white flex items-center justify-center shrink-0">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
@@ -186,24 +187,311 @@
       </div>
     </section>
 
-    <!-- لوحة الإشراف (تظهر فقط بعد الرمز السري 2005) -->
-    <section id="supervisor-panel" class="hidden bg-pnu-surface rounded-2xl border-2 border-pnu-gold shadow-card p-5 sm:p-6 space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-pnu-border pb-4">
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-xl bg-pnu-goldLight border border-pnu-gold/50 text-pnu-goldDark flex items-center justify-center font-extrabold">
-            ★
-          </span>
+    <!-- 2. نموذج تسجيل التفعيل الأسبوعي -->
+    <section aria-labelledby="form-section-title" class="bg-white rounded-2xl border border-pnu-border shadow-card overflow-hidden">
+      <div class="bg-gradient-to-l from-[#E4F4F4] via-white to-pnu-goldLight/60 px-5 sm:px-7 py-4 border-b border-pnu-border flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="form-section-title" class="text-lg sm:text-xl font-extrabold text-pnu-dark">
+            نموذج تسجيل التفعيل الأسبوعي
+          </h2>
+          <p class="text-xs sm:text-sm text-pnu-muted mt-0.5">
+            يرجى اختيار الفئة وتعبئة البيانات بدقة لتنسيق جدول التفعيل الأسبوعي
+          </p>
+        </div>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-white text-pnu-dark border border-pnu-border">
+          الأيام: الأحد – الخميس | 08:00 ص – 03:00 م
+        </span>
+      </div>
+
+      <form id="activation-form" onsubmit="handleRegistrationSubmit(event)" novalidate class="p-5 sm:p-7 space-y-6">
+
+        <!-- اختيار الفئة (Radio Cards) -->
+        <div class="space-y-2.5">
+          <label class="block text-sm font-extrabold text-pnu-text">
+            الفئة <span class="text-rose-600">*</span>
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- بطاقة ممثلة كلية -->
+            <label
+              id="role-card-rep"
+              class="relative flex items-start gap-3.5 p-4 rounded-2xl border-2 border-pnu-brand bg-pnu-mint/70 cursor-pointer transition"
+            >
+              <input
+                type="radio"
+                name="user-role"
+                value="ممثلة كلية"
+                checked
+                onchange="handleRoleChange()"
+                class="mt-1 w-4 h-4 accent-[#008287] cursor-pointer"
+              />
+              <div>
+                <span class="block text-base font-extrabold text-pnu-dark">ممثلة كلية</span>
+                <span class="block text-xs text-pnu-muted mt-0.5">متاح التفعيل في مقر العمادة وخدمات A4 حسب الجدول الدراسي</span>
+              </div>
+            </label>
+
+            <!-- بطاقة صديقة -->
+            <label
+              id="role-card-friend"
+              class="relative flex items-start gap-3.5 p-4 rounded-2xl border-2 border-pnu-border bg-white hover:border-pnu-gold/70 cursor-pointer transition"
+            >
+              <input
+                type="radio"
+                name="user-role"
+                value="صديقة"
+                onchange="handleRoleChange()"
+                class="mt-1 w-4 h-4 accent-[#C59B27] cursor-pointer"
+              />
+              <div>
+                <span class="block text-base font-extrabold text-[#8F6D13]">صديقة</span>
+                <span class="block text-xs text-pnu-muted mt-0.5">تفعيل مخصص في (خدمات A4) فقط — ساعتان أسبوعياً</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- قسم خاص بفئة "صديقة" (تنبيه + اسم الممثلة التابعة لها) -->
+        <div id="friend-extra-section" class="hidden space-y-4">
+          <!-- صندوق التنبيه الودي -->
+          <div class="rounded-2xl bg-pnu-goldLight border border-pnu-gold/50 p-4 flex items-start gap-3 text-[#705309]">
+            <svg class="w-6 h-6 text-pnu-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div class="text-xs sm:text-sm font-bold leading-relaxed">
+              تنبيه للصديقات: التفعيل المخصص للصديقات يكون في (خدمات A4) فقط، والمطلوب هو ساعتان (2 ساعة) أسبوعياً.
+            </div>
+          </div>
+
+          <!-- حقل اسم الممثلة التابعة لها -->
+          <div class="bg-pnu-mint/60 rounded-2xl p-4 border border-pnu-border">
+            <label for="affiliated-rep-input" class="block text-sm font-bold text-pnu-dark mb-1.5">
+              اسم الممثلة التابعة لها <span class="text-rose-600">*</span>
+            </label>
+            <input
+              id="affiliated-rep-input"
+              type="text"
+              list="registered-reps-datalist"
+              placeholder="اختاري من قائمة الممثلات المسجلات أو اكتبي اسم الممثلة..."
+              class="w-full rounded-xl border border-pnu-border bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-brand"
+            />
+            <datalist id="registered-reps-datalist"></datalist>
+            <p id="err-affiliated-rep" class="hidden text-xs font-bold text-rose-600 mt-1">يرجى إدخال أو اختيار اسم الممثلة التابعة لها.</p>
+          </div>
+        </div>
+
+        <!-- البيانات الأساسية -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           <div>
-            <h2 class="text-lg font-extrabold text-pnu-tealDark">لوحة تحكم المشرفة</h2>
-            <p class="text-xs text-pnu-muted">إدارة السجلات، تصدير ملف Excel المنسق (.xlsx)، وضبط الربط السحابي مع Power Automate</p>
+            <label for="student-name" class="block text-sm font-bold text-pnu-text mb-1.5">
+              الاسم الثلاثي <span class="text-rose-600">*</span>
+            </label>
+            <input
+              id="student-name"
+              type="text"
+              required
+              placeholder="مثال: نورة عبدالعزيز محمد السبيعي"
+              class="w-full rounded-xl border border-pnu-border bg-pnu-mint/40 focus:bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-brand transition"
+            />
+            <p id="err-student-name" class="hidden text-xs font-bold text-rose-600 mt-1">يرجى إدخال الاسم الثلاثي كاملاً.</p>
+          </div>
+
+          <div>
+            <label for="student-id" class="block text-sm font-bold text-pnu-text mb-1.5">
+              الرقم الجامعي <span class="text-rose-600">*</span>
+            </label>
+            <input
+              id="student-id"
+              type="text"
+              inputmode="numeric"
+              maxlength="9"
+              required
+              placeholder="9 أرقام (مثال: 445001234)"
+              oninput="handleStudentIdInput(this)"
+              class="w-full rounded-xl border border-pnu-border bg-pnu-mint/40 focus:bg-white px-3.5 py-2.5 text-sm tracking-wider focus:outline-none focus:ring-2 focus:ring-pnu-brand transition"
+            />
+            <p id="hint-student-id" class="text-[11px] font-medium text-pnu-muted mt-1">يجب أن يتكون الرقم الجامعي من 9 أرقام.</p>
+            <p id="err-student-id" class="hidden text-xs font-bold text-rose-600 mt-1">الرقم الجامعي غير مكتمل (9 أرقام مطلوبة).</p>
+          </div>
+
+          <div>
+            <label for="student-college" class="block text-sm font-bold text-pnu-text mb-1.5">
+              الكلية <span class="text-rose-600">*</span>
+            </label>
+            <select
+              id="student-college"
+              required
+              class="w-full rounded-xl border border-pnu-border bg-pnu-mint/40 focus:bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-brand transition"
+            >
+              <option value="">اختر الكلية...</option>
+              <option value="كلية علوم الحاسب والمعلومات">كلية علوم الحاسب والمعلومات</option>
+              <option value="كلية الإدارة والأعمال">كلية الإدارة والأعمال</option>
+              <option value="كلية التصاميم والفنون">كلية التصاميم والفنون</option>
+              <option value="كلية اللغات">كلية اللغات</option>
+              <option value="كلية التربية">كلية التربية</option>
+              <option value="كلية الآداب">كلية الآداب</option>
+              <option value="كلية العلوم">كلية العلوم</option>
+              <option value="كلية الهندسة">كلية الهندسة</option>
+              <option value="كلية الطب">كلية الطب</option>
+              <option value="كلية طب الأسنان">كلية طب الأسنان</option>
+              <option value="كلية الصيدلة">كلية الصيدلة</option>
+              <option value="كلية الصحة وعلوم التأهيل">كلية الصحة وعلوم التأهيل</option>
+              <option value="كلية التمريض">كلية التمريض</option>
+              <option value="الكلية التطبيقية">الكلية التطبيقية</option>
+            </select>
+            <p id="err-student-college" class="hidden text-xs font-bold text-rose-600 mt-1">يرجى اختيار الكلية.</p>
+          </div>
+
+          <div>
+            <label for="academic-week" class="block text-sm font-bold text-pnu-text mb-1.5">
+              الأسبوع الدراسي <span class="text-rose-600">*</span>
+            </label>
+            <select
+              id="academic-week"
+              required
+              class="w-full rounded-xl border border-pnu-border bg-pnu-mint/40 focus:bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-brand transition"
+            >
+              <option value="">اختر الأسبوع...</option>
+              <option value="الأسبوع 14">الأسبوع 14</option>
+              <option value="الأسبوع 15">الأسبوع 15</option>
+              <option value="الأسبوع 16">الأسبوع 16</option>
+              <option value="الأسبوع 17">الأسبوع 17</option>
+              <option value="الأسبوع 18">الأسبوع 18</option>
+              <option value="الأسبوع 19">الأسبوع 19</option>
+            </select>
+            <p id="err-academic-week" class="hidden text-xs font-bold text-rose-600 mt-1">يرجى اختيار الأسبوع الدراسي.</p>
+          </div>
+        </div>
+
+        <!-- أقسام جدولة المقرات (مقر العمادة + خدمات A4) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- القسم أ: مقر العمادة -->
+          <div id="dean-venue-card" class="relative rounded-2xl border border-pnu-border bg-pnu-mint/45 p-4 sm:p-5 space-y-4 transition">
+            <div class="flex items-center justify-between border-b border-pnu-border pb-3 gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-pnu-brand"></span>
+                <h3 class="text-base font-extrabold text-pnu-dark">مقر العمادة</h3>
+                <span id="dean-locked-badge" class="hidden text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">
+                  مخصص للممثلات فقط
+                </span>
+              </div>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-lg bg-white text-pnu-dark border border-pnu-border">
+                الساعات: <span id="dean-live-hours">0.0</span> س
+              </span>
+            </div>
+
+            <div>
+              <span class="block text-xs font-bold text-pnu-muted mb-2">أيام التفعيل في مقر العمادة</span>
+              <div id="dean-days-checkboxes" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="dean-start-time" class="block text-xs font-bold text-pnu-muted mb-1">من الساعة</label>
+                <select id="dean-start-time" onchange="calculateLiveHours()" class="w-full rounded-xl border border-pnu-border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-brand"></select>
+              </div>
+              <div>
+                <label for="dean-end-time" class="block text-xs font-bold text-pnu-muted mb-1">إلى الساعة</label>
+                <select id="dean-end-time" onchange="calculateLiveHours()" class="w-full rounded-xl border border-pnu-border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-brand"></select>
+              </div>
+            </div>
+            <p id="err-dean-time" class="hidden text-xs font-bold text-rose-600">يجب أن يكون وقت النهاية بعد وقت البداية.</p>
+          </div>
+
+          <!-- القسم ب: خدمات A4 -->
+          <div id="a4-venue-card" class="rounded-2xl border border-pnu-gold/45 bg-pnu-goldLight/40 p-4 sm:p-5 space-y-4 transition">
+            <div class="flex items-center justify-between border-b border-pnu-gold/30 pb-3 gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-pnu-gold"></span>
+                <h3 class="text-base font-extrabold text-[#87650E]">خدمات A4</h3>
+              </div>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-lg bg-white text-[#87650E] border border-pnu-gold/40">
+                الساعات: <span id="a4-live-hours">0.0</span> س
+              </span>
+            </div>
+
+            <div>
+              <span class="block text-xs font-bold text-pnu-muted mb-2">أيام التفعيل في خدمات A4</span>
+              <div id="a4-days-checkboxes" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="a4-start-time" class="block text-xs font-bold text-pnu-muted mb-1">من الساعة</label>
+                <select id="a4-start-time" onchange="calculateLiveHours()" class="w-full rounded-xl border border-pnu-gold/40 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-gold"></select>
+              </div>
+              <div>
+                <label for="a4-end-time" class="block text-xs font-bold text-pnu-muted mb-1">إلى الساعة</label>
+                <select id="a4-end-time" onchange="calculateLiveHours()" class="w-full rounded-xl border border-pnu-gold/40 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-gold"></select>
+              </div>
+            </div>
+            <p id="err-a4-time" class="hidden text-xs font-bold text-rose-600">يجب أن يكون وقت النهاية بعد وقت البداية.</p>
+          </div>
+        </div>
+
+        <!-- ملاحظة غير مانعة للصديقة عند أقل من ساعتين -->
+        <div id="friend-under-hours-notice" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-4 py-3 flex items-center gap-2.5 text-amber-900 text-xs sm:text-sm font-bold">
+          <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <span>ملاحظة: الساعات المختارة أقل من ساعتين أسبوعياً، يمكنكِ الحفظ أو تعديل الوقت.</span>
+        </div>
+
+        <!-- شريط الإجمالي المباشر وزر الحفظ -->
+        <div class="rounded-2xl bg-gradient-to-l from-pnu-dark to-pnu-brand text-white p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-glow">
+          <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+            <div>
+              <span class="block text-xs text-white/80">إجمالي الساعات الأسبوعية</span>
+              <span id="total-live-hours" class="text-2xl sm:text-3xl font-extrabold">0.0 ساعة</span>
+            </div>
+            <div class="h-8 w-px bg-white/20 hidden sm:block"></div>
+            <div class="text-xs text-white/90 space-y-0.5">
+              <div>مقر العمادة: <strong id="summary-dean-hours">0.0</strong> ساعة</div>
+              <div>خدمات A4: <strong id="summary-a4-hours">0.0</strong> ساعة</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onclick="resetRegistrationForm()"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition cursor-pointer"
+            >
+              إعادة تعيين
+            </button>
+            <button
+              id="submit-registration-btn"
+              type="submit"
+              class="px-6 py-3 rounded-xl text-sm sm:text-base font-extrabold bg-pnu-gold hover:bg-[#B0871E] text-white shadow-md transition cursor-pointer"
+            >
+              تسجيل وحفظ الجدول
+            </button>
+          </div>
+        </div>
+        <p id="err-no-venue-selected" class="hidden text-xs font-bold text-rose-600 text-left">
+          يرجى اختيار يوم واحد على الأقل للتفعيل قبل الحفظ.
+        </p>
+      </form>
+    </section>
+
+    <!-- 3. شريط أدوات المشرفة (يظهر فقط بعد إدخال الرمز 2005) -->
+    <section id="supervisor-toolbar-section" class="hidden bg-white rounded-2xl border-2 border-pnu-gold shadow-card p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-pnu-goldLight border border-pnu-gold/50 text-pnu-gold flex items-center justify-center font-extrabold text-lg">
+            ★
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-pnu-dark">لوحة تحكم المشرفة</h2>
+            <p class="text-xs text-pnu-muted">تصدير التقارير المنسقة، إدارة الاعتمادات، وضبط الربط السحابي</p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
+          <!-- تصدير Excel -->
           <button
             type="button"
-            onclick="exportFormattedExcel()"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-pnu-teal hover:bg-pnu-tealDark text-white shadow-soft transition cursor-pointer"
+            onclick="exportStyledExcelWorkbook()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-pnu-brand hover:bg-pnu-dark text-white shadow-glow transition cursor-pointer"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -211,57 +499,70 @@
             تصدير ملف Excel منسق (.xlsx)
           </button>
 
+          <!-- زر فتح/إغلاق إعدادات Power Automate -->
           <button
             type="button"
-            onclick="openClearTableModal()"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition cursor-pointer"
+            onclick="toggleCloudDrawer()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-pnu-mint hover:bg-[#E1F1F1] text-pnu-dark border border-pnu-border transition cursor-pointer"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+            </svg>
+            إعدادات الربط السحابي (Power Automate)
+          </button>
+
+          <!-- زر إفراغ الجدول -->
+          <button
+            type="button"
+            onclick="openClearStep1Modal()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
             </svg>
-            إفراغ الجدول
+            إفراغ الجدول بالكامل
           </button>
         </div>
       </div>
 
-      <!-- إعدادات الربط السحابي مع Power Automate -->
-      <div class="bg-pnu-bg rounded-2xl p-4 sm:p-5 border border-pnu-border space-y-3">
+      <!-- درج إعدادات الربط السحابي (Collapsible Drawer) -->
+      <div id="cloud-settings-drawer" class="hidden rounded-2xl bg-pnu-mint/70 border border-pnu-border p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <label for="power-automate-url" class="text-sm font-extrabold text-pnu-tealDark">
-            رابط الربط السحابي التلقائي (Microsoft Power Automate — HTTP POST URL)
+          <label for="webhook-url-input" class="text-xs sm:text-sm font-extrabold text-pnu-dark">
+            رابط Webhook (Microsoft Power Automate — HTTP POST URL)
           </label>
-          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-pnu-tealLight text-pnu-tealDark">
-            إرسال تلقائي عند التسجيل
+          <span id="webhook-status-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white text-pnu-muted border border-pnu-border">
+            غير مضبوط
           </span>
         </div>
 
         <input
-          id="power-automate-url"
+          id="webhook-url-input"
           type="url"
           dir="ltr"
-          placeholder="https://..."
-          class="w-full rounded-xl border border-pnu-border bg-white px-3.5 py-2.5 text-xs sm:text-sm text-left text-pnu-text focus:outline-none focus:ring-2 focus:ring-pnu-teal"
+          placeholder="https://prod-xx.westus.logic.azure.com:443/workflows/..."
+          class="w-full rounded-xl border border-pnu-border bg-white px-3.5 py-2.5 text-xs sm:text-sm text-left focus:outline-none focus:ring-2 focus:ring-pnu-brand"
         />
 
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
           <button
             type="button"
-            onclick="saveWebhookUrl()"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-pnu-tealDark hover:bg-pnu-teal text-white transition cursor-pointer"
+            onclick="saveWebhookSettings()"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-pnu-dark hover:bg-pnu-brand text-white transition cursor-pointer"
           >
             حفظ الرابط
           </button>
           <button
             type="button"
-            onclick="testWebhookConnection()"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-pnu-tealLight text-pnu-tealDark border border-pnu-border transition cursor-pointer"
+            onclick="testWebhookEndpoint()"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white hover:bg-pnu-mint text-pnu-dark border border-pnu-border transition cursor-pointer"
           >
             اختبار الربط
           </button>
           <button
             type="button"
-            onclick="syncAllRecordsToCloud()"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-pnu-goldLight hover:bg-[#F5E8CE] text-pnu-goldDark border border-pnu-gold/40 transition cursor-pointer"
+            onclick="syncAllRecordsToWebhook()"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-pnu-goldLight hover:bg-[#F5E7C3] text-[#7D5E0D] border border-pnu-gold/40 transition cursor-pointer"
           >
             مزامنة السجلات الحالية
           </button>
@@ -269,1096 +570,884 @@
       </div>
     </section>
 
-    <!-- نموذج التسجيل -->
-    <section id="registration-section" class="bg-pnu-surface rounded-2xl border border-pnu-border shadow-card overflow-hidden">
-      <div class="bg-gradient-to-l from-pnu-tealLight/90 via-white to-pnu-goldLight/60 px-5 sm:px-7 py-4 border-b border-pnu-border flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-pnu-tealDark">نموذج تسجيل التفعيل الأسبوعي</h2>
-          <p class="text-xs sm:text-sm text-pnu-muted mt-0.5">يرجى تعبئة البيانات بدقة وتحديد أيام وأوقات التفعيل لمقر العمادة و/أو خدمات A4</p>
-        </div>
-        <span class="text-xs font-bold px-3 py-1 rounded-full bg-white text-pnu-tealDark border border-pnu-border">
-          من 8:00 ص إلى 3:00 م (فواصل 30 دقيقة)
-        </span>
-      </div>
-
-      <form id="activation-form" onsubmit="handleFormSubmit(event)" novalidate class="p-5 sm:p-7 space-y-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          <div>
-            <label for="rep-name" class="block text-sm font-bold text-pnu-text mb-1.5">
-              الاسم الثلاثي <span class="text-rose-600">*</span>
-            </label>
-            <input
-              id="rep-name"
-              type="text"
-              required
-              placeholder="مثال: سارة محمد عبدالله القحطاني"
-              class="w-full rounded-xl border border-pnu-border bg-pnu-bg/50 focus:bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-teal transition"
-            />
-            <p id="err-name" class="hidden text-xs font-semibold text-rose-600 mt-1">يرجى إدخال الاسم الثلاثي كاملاً (ثلاث كلمات فأكثر).</p>
-          </div>
-
-          <div>
-            <label for="rep-id" class="block text-sm font-bold text-pnu-text mb-1.5">
-              الرقم الجامعي (9 أرقام) <span class="text-rose-600">*</span>
-            </label>
-            <input
-              id="rep-id"
-              type="text"
-              inputmode="numeric"
-              maxlength="9"
-              required
-              placeholder="مثال: 445001234"
-              oninput="sanitizeStudentId(this)"
-              class="w-full rounded-xl border border-pnu-border bg-pnu-bg/50 focus:bg-white px-3.5 py-2.5 text-sm tracking-wider focus:outline-none focus:ring-2 focus:ring-pnu-teal transition"
-            />
-            <p id="err-id" class="hidden text-xs font-semibold text-rose-600 mt-1">يجب أن يتكون الرقم الجامعي من 9 أرقام بالضبط.</p>
-          </div>
-
-          <div>
-            <label for="rep-college" class="block text-sm font-bold text-pnu-text mb-1.5">
-              الكلية <span class="text-rose-600">*</span>
-            </label>
-            <select
-              id="rep-college"
-              required
-              class="w-full rounded-xl border border-pnu-border bg-pnu-bg/50 focus:bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-teal transition"
-            >
-              <option value="">اختر الكلية...</option>
-              <option value="كلية علوم الحاسب والمعلومات">كلية علوم الحاسب والمعلومات</option>
-              <option value="كلية الهندسة">كلية الهندسة</option>
-              <option value="كلية إدارة الأعمال">كلية إدارة الأعمال</option>
-              <option value="كلية العلوم">كلية العلوم</option>
-              <option value="كلية الطب">كلية الطب</option>
-              <option value="كلية طب الأسنان">كلية طب الأسنان</option>
-              <option value="كلية الصيدلة">كلية الصيدلة</option>
-              <option value="كلية التمريض">كلية التمريض</option>
-              <option value="كلية العلوم الصحية والتأهيل">كلية العلوم الصحية والتأهيل</option>
-              <option value="كلية الآداب">كلية الآداب</option>
-              <option value="كلية التربية">كلية التربية</option>
-              <option value="كلية التصاميم والفنون">كلية التصاميم والفنون</option>
-              <option value="كلية اللغات">كلية اللغات</option>
-              <option value="كلية القانون والعلوم السياسية">كلية القانون والعلوم السياسية</option>
-              <option value="كلية الخدمة الاجتماعية">كلية الخدمة الاجتماعية</option>
-              <option value="السنة التحضيرية">السنة التحضيرية</option>
-            </select>
-            <p id="err-college" class="hidden text-xs font-semibold text-rose-600 mt-1">يرجى اختيار الكلية.</p>
-          </div>
-
-          <div>
-            <label for="rep-week" class="block text-sm font-bold text-pnu-text mb-1.5">
-              الأسبوع الدراسي <span class="text-rose-600">*</span>
-            </label>
-            <select
-              id="rep-week"
-              required
-              class="w-full rounded-xl border border-pnu-border bg-pnu-bg/50 focus:bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-teal transition"
-            >
-              <option value="">اختر الأسبوع...</option>
-              <option value="الأسبوع الرابع عشر">الأسبوع الرابع عشر</option>
-              <option value="الأسبوع الخامس عشر">الأسبوع الخامس عشر</option>
-              <option value="الأسبوع السادس عشر">الأسبوع السادس عشر</option>
-              <option value="الأسبوع السابع عشر">الأسبوع السابع عشر</option>
-              <option value="الأسبوع الثامن عشر">الأسبوع الثامن عشر</option>
-              <option value="الأسبوع التاسع عشر">الأسبوع التاسع عشر</option>
-            </select>
-            <p id="err-week" class="hidden text-xs font-semibold text-rose-600 mt-1">يرجى اختيار الأسبوع.</p>
-          </div>
-        </div>
-
-        <!-- المقرات والأوقات -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <!-- مقر العمادة -->
-          <div class="rounded-2xl border border-pnu-border bg-pnu-bg/40 p-4 sm:p-5 space-y-4">
-            <div class="flex items-center justify-between border-b border-pnu-border pb-2.5">
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-pnu-teal"></span>
-                <h3 class="text-base font-extrabold text-pnu-tealDark">مقر العمادة</h3>
-              </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-pnu-tealLight text-pnu-tealDark">
-                الساعات: <span id="dean-hours-badge">0.0</span> س
-              </span>
-            </div>
-
-            <div>
-              <span class="block text-xs font-bold text-pnu-muted mb-2">أيام التفعيل في مقر العمادة</span>
-              <div id="dean-days-group" class="flex flex-wrap gap-2"></div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="dean-start" class="block text-xs font-bold text-pnu-muted mb-1">من الساعة</label>
-                <select id="dean-start" onchange="recalculateHours()" class="w-full rounded-xl border border-pnu-border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-teal"></select>
-              </div>
-              <div>
-                <label for="dean-end" class="block text-xs font-bold text-pnu-muted mb-1">إلى الساعة</label>
-                <select id="dean-end" onchange="recalculateHours()" class="w-full rounded-xl border border-pnu-border bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-teal"></select>
-              </div>
-            </div>
-            <p id="err-dean-time" class="hidden text-xs font-semibold text-rose-600">يجب أن يكون وقت النهاية لمقر العمادة بعد وقت البداية.</p>
-          </div>
-
-          <!-- مقر خدمات A4 -->
-          <div class="rounded-2xl border border-pnu-gold/40 bg-pnu-goldLight/35 p-4 sm:p-5 space-y-4">
-            <div class="flex items-center justify-between border-b border-pnu-gold/30 pb-2.5">
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-pnu-gold"></span>
-                <h3 class="text-base font-extrabold text-pnu-goldDark">مقر خدمات A4</h3>
-              </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-pnu-goldLight text-pnu-goldDark border border-pnu-gold/30">
-                الساعات: <span id="a4-hours-badge">0.0</span> س
-              </span>
-            </div>
-
-            <div>
-              <span class="block text-xs font-bold text-pnu-muted mb-2">أيام التفعيل في مقر خدمات A4</span>
-              <div id="a4-days-group" class="flex flex-wrap gap-2"></div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="a4-start" class="block text-xs font-bold text-pnu-muted mb-1">من الساعة</label>
-                <select id="a4-start" onchange="recalculateHours()" class="w-full rounded-xl border border-pnu-gold/40 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-gold"></select>
-              </div>
-              <div>
-                <label for="a4-end" class="block text-xs font-bold text-pnu-muted mb-1">إلى الساعة</label>
-                <select id="a4-end" onchange="recalculateHours()" class="w-full rounded-xl border border-pnu-gold/40 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-gold"></select>
-              </div>
-            </div>
-            <p id="err-a4-time" class="hidden text-xs font-semibold text-rose-600">يجب أن يكون وقت النهاية لمقر خدمات A4 بعد وقت البداية.</p>
-          </div>
-        </div>
-
-        <!-- الملاحظات والحساب التلقائي -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
-          <div class="lg:col-span-2">
-            <label for="rep-notes" class="block text-sm font-bold text-pnu-text mb-1.5">الملاحظات</label>
-            <textarea
-              id="rep-notes"
-              rows="2"
-              placeholder="أي ملاحظات إضافية تتعلق بالتفعيل أو المبادرات أو التنسيق..."
-              class="w-full rounded-xl border border-pnu-border bg-pnu-bg/50 focus:bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-teal transition"
-            ></textarea>
-          </div>
-
-          <div class="rounded-2xl bg-gradient-to-br from-pnu-tealDark to-pnu-teal text-white p-4 flex flex-col justify-between shadow-soft">
-            <div class="flex items-center justify-between text-xs text-white/85">
-              <span>الحساب التلقائي للساعات</span>
-              <span class="px-2 py-0.5 rounded-full bg-white/15 font-bold">مباشر</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2 text-center my-2">
-              <div class="bg-white/10 rounded-xl p-2">
-                <div class="text-[11px] text-white/80">العمادة</div>
-                <div id="calc-dean-hours" class="text-base font-extrabold mt-0.5">0.0</div>
-              </div>
-              <div class="bg-white/10 rounded-xl p-2">
-                <div class="text-[11px] text-white/80">خدمات A4</div>
-                <div id="calc-a4-hours" class="text-base font-extrabold mt-0.5">0.0</div>
-              </div>
-              <div class="bg-pnu-gold/30 border border-pnu-gold/60 rounded-xl p-2">
-                <div class="text-[11px] text-[#FCEAC2] font-bold">الإجمالي</div>
-                <div id="calc-total-hours" class="text-base font-extrabold text-white mt-0.5">0.0</div>
-              </div>
-            </div>
-            <p id="err-location" class="hidden text-xs font-bold text-amber-200">يرجى اختيار يوم واحد على الأقل في مقر العمادة أو خدمات A4.</p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-pnu-border">
-          <button
-            type="button"
-            onclick="resetFormFields()"
-            class="px-5 py-2.5 rounded-xl text-sm font-bold text-pnu-muted hover:text-pnu-text bg-pnu-bg hover:bg-slate-200/70 transition cursor-pointer"
-          >
-            مسح الحقول
-          </button>
-          <button
-            id="submit-btn"
-            type="submit"
-            class="px-7 py-3 rounded-xl text-sm sm:text-base font-extrabold bg-pnu-teal hover:bg-pnu-tealDark text-white shadow-soft transition cursor-pointer"
-          >
-            اعتماد التسجيل وإضافته للجدول
-          </button>
-        </div>
-      </form>
-    </section>
-
-    <!-- الجدول الأسبوعي والبحث والفلترة -->
-    <section id="schedule-section" class="bg-pnu-surface rounded-2xl border border-pnu-border shadow-card overflow-hidden">
+    <!-- 4. الجدول الأسبوعي وسجل التفعيل -->
+    <section aria-labelledby="records-section-title" class="bg-white rounded-2xl border border-pnu-border shadow-card overflow-hidden">
       <div class="px-5 sm:px-7 py-5 border-b border-pnu-border space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg sm:text-xl font-extrabold text-pnu-tealDark">الجدول الأسبوعي للتفعيل (الأحد — الخميس)</h2>
-            <p class="text-xs sm:text-sm text-pnu-muted mt-0.5">استعراض وتصفية توزيع الممثلات حسب الأسبوع والكلية والمقر أو البحث بالاسم والرقم الجامعي</p>
+            <h2 id="records-section-title" class="text-lg sm:text-xl font-extrabold text-pnu-dark">
+              الجدول الأسبوعي وسجل التفعيل
+            </h2>
+            <p class="text-xs sm:text-sm text-pnu-muted mt-0.5">
+              استعراض وتصفية كافة تسجيلات الممثلات والصديقات حسب الأسبوع، الفئة، والمقر
+            </p>
           </div>
-          <span id="filtered-count-badge" class="text-xs font-extrabold px-3 py-1.5 rounded-full bg-pnu-tealLight text-pnu-tealDark">
+          <span id="visible-records-badge" class="text-xs font-extrabold px-3 py-1.5 rounded-full bg-pnu-mint text-pnu-dark border border-pnu-border">
             0 سجل معروض
           </span>
         </div>
 
+        <!-- شريط الفلاتر والبحث -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div class="lg:col-span-2">
-            <label for="search-input" class="sr-only">بحث بالاسم أو الرقم الجامعي</label>
+            <label for="filter-search" class="sr-only">بحث</label>
             <input
-              id="search-input"
+              id="filter-search"
               type="text"
-              oninput="renderAll()"
-              placeholder="بحث بالاسم الثلاثي أو الرقم الجامعي..."
-              class="w-full rounded-xl border border-pnu-border bg-pnu-bg/60 focus:bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-teal"
+              oninput="renderTableAndKpis()"
+              placeholder="بحث بالاسم، الرقم الجامعي، الكلية، أو الممثلة التابعة..."
+              class="w-full rounded-xl border border-pnu-border bg-pnu-mint/50 focus:bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-brand"
             />
           </div>
 
           <div>
-            <label for="filter-week" class="sr-only">فلترة حسب الأسبوع</label>
-            <select id="filter-week" onchange="renderAll()" class="w-full rounded-xl border border-pnu-border bg-pnu-bg/60 focus:bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-teal">
-              <option value="ALL">جميع الأسابيع (14 - 19)</option>
-              <option value="الأسبوع الرابع عشر">الأسبوع الرابع عشر</option>
-              <option value="الأسبوع الخامس عشر">الأسبوع الخامس عشر</option>
-              <option value="الأسبوع السادس عشر">الأسبوع السادس عشر</option>
-              <option value="الأسبوع السابع عشر">الأسبوع السابع عشر</option>
-              <option value="الأسبوع الثامن عشر">الأسبوع الثامن عشر</option>
-              <option value="الأسبوع التاسع عشر">الأسبوع التاسع عشر</option>
+            <label for="filter-week" class="sr-only">تصفية بالأسبوع</label>
+            <select id="filter-week" onchange="renderTableAndKpis()" class="w-full rounded-xl border border-pnu-border bg-pnu-mint/50 focus:bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-brand">
+              <option value="ALL">جميع الأسابيع (14 – 19)</option>
+              <option value="الأسبوع 14">الأسبوع 14</option>
+              <option value="الأسبوع 15">الأسبوع 15</option>
+              <option value="الأسبوع 16">الأسبوع 16</option>
+              <option value="الأسبوع 17">الأسبوع 17</option>
+              <option value="الأسبوع 18">الأسبوع 18</option>
+              <option value="الأسبوع 19">الأسبوع 19</option>
             </select>
           </div>
 
           <div>
-            <label for="filter-college" class="sr-only">فلترة حسب الكلية</label>
-            <select id="filter-college" onchange="renderAll()" class="w-full rounded-xl border border-pnu-border bg-pnu-bg/60 focus:bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-teal">
-              <option value="ALL">جميع الكليات</option>
-              <option value="كلية علوم الحاسب والمعلومات">كلية علوم الحاسب والمعلومات</option>
-              <option value="كلية الهندسة">كلية الهندسة</option>
-              <option value="كلية إدارة الأعمال">كلية إدارة الأعمال</option>
-              <option value="كلية العلوم">كلية العلوم</option>
-              <option value="كلية الطب">كلية الطب</option>
-              <option value="كلية طب الأسنان">كلية طب الأسنان</option>
-              <option value="كلية الصيدلة">كلية الصيدلة</option>
-              <option value="كلية التمريض">كلية التمريض</option>
-              <option value="كلية العلوم الصحية والتأهيل">كلية العلوم الصحية والتأهيل</option>
-              <option value="كلية الآداب">كلية الآداب</option>
-              <option value="كلية التربية">كلية التربية</option>
-              <option value="كلية التصاميم والفنون">كلية التصاميم والفنون</option>
-              <option value="كلية اللغات">كلية اللغات</option>
-              <option value="كلية القانون والعلوم السياسية">كلية القانون والعلوم السياسية</option>
-              <option value="كلية الخدمة الاجتماعية">كلية الخدمة الاجتماعية</option>
-              <option value="السنة التحضيرية">السنة التحضيرية</option>
+            <label for="filter-role" class="sr-only">تصفية بالفئة</label>
+            <select id="filter-role" onchange="renderTableAndKpis()" class="w-full rounded-xl border border-pnu-border bg-pnu-mint/50 focus:bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-brand">
+              <option value="ALL">جميع الفئات (ممثلة / صديقة)</option>
+              <option value="ممثلة كلية">ممثلة كلية فقط</option>
+              <option value="صديقة">صديقة فقط</option>
             </select>
           </div>
 
           <div>
-            <label for="filter-venue" class="sr-only">فلترة حسب المقر</label>
-            <select id="filter-venue" onchange="renderAll()" class="w-full rounded-xl border border-pnu-border bg-pnu-bg/60 focus:bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-teal">
+            <label for="filter-venue" class="sr-only">تصفية بالمقر</label>
+            <select id="filter-venue" onchange="renderTableAndKpis()" class="w-full rounded-xl border border-pnu-border bg-pnu-mint/50 focus:bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pnu-brand">
               <option value="ALL">جميع المقرات</option>
-              <option value="DEAN">مقر العمادة فقط</option>
-              <option value="A4">مقر خدمات A4 فقط</option>
+              <option value="DEAN">مقر العمادة</option>
+              <option value="A4">خدمات A4</option>
             </select>
           </div>
         </div>
       </div>
 
-      <div class="p-5 sm:p-7 space-y-8">
-        <div class="table-scroll overflow-x-auto rounded-2xl border border-pnu-border">
-          <table class="min-w-full border-collapse text-right text-sm">
-            <thead>
-              <tr class="bg-pnu-tealDark text-white">
-                <th class="py-3.5 px-4 font-extrabold border-l border-white/15 w-36">المقر / اليوم</th>
-                <th class="py-3.5 px-4 font-extrabold border-l border-white/15 min-w-[165px]">الأحد</th>
-                <th class="py-3.5 px-4 font-extrabold border-l border-white/15 min-w-[165px]">الاثنين</th>
-                <th class="py-3.5 px-4 font-extrabold border-l border-white/15 min-w-[165px]">الثلاثاء</th>
-                <th class="py-3.5 px-4 font-extrabold border-l border-white/15 min-w-[165px]">الأربعاء</th>
-                <th class="py-3.5 px-4 font-extrabold min-w-[165px]">الخميس</th>
-              </tr>
-            </thead>
-            <tbody id="weekly-matrix-body" class="divide-y divide-pnu-border bg-white"></tbody>
-          </table>
-        </div>
-
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-pnu-tealDark">سجل الممثلات التفصيلي</h3>
-            <span class="text-xs text-pnu-muted">يُحدّث تلقائياً مع الفلاتر</span>
-          </div>
-
-          <div class="table-scroll overflow-x-auto rounded-2xl border border-pnu-border">
-            <table class="min-w-full border-collapse text-right text-xs sm:text-sm">
-              <thead>
-                <tr class="bg-pnu-tealLight text-pnu-tealDark border-b border-pnu-border">
-                  <th class="py-3 px-3.5 font-extrabold">الاسم الثلاثي</th>
-                  <th class="py-3 px-3.5 font-extrabold">الرقم الجامعي</th>
-                  <th class="py-3 px-3.5 font-extrabold">الكلية</th>
-                  <th class="py-3 px-3.5 font-extrabold">الأسبوع</th>
-                  <th class="py-3 px-3.5 font-extrabold">مقر العمادة</th>
-                  <th class="py-3 px-3.5 font-extrabold">خدمات A4</th>
-                  <th class="py-3 px-3.5 font-extrabold">إجمالي الساعات</th>
-                  <th class="py-3 px-3.5 font-extrabold">الملاحظات</th>
-                  <th id="actions-col-header" class="hidden py-3 px-3.5 font-extrabold text-center">الإجراء</th>
-                </tr>
-              </thead>
-              <tbody id="detailed-records-body" class="divide-y divide-pnu-border bg-white"></tbody>
-            </table>
-          </div>
-        </div>
+      <!-- الجدول التفصيلي -->
+      <div class="custom-scroll overflow-x-auto">
+        <table class="min-w-full border-collapse text-right text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-pnu-dark text-white">
+              <th class="py-3.5 px-3 font-extrabold text-center w-12">م</th>
+              <th class="py-3.5 px-3.5 font-extrabold min-w-[170px]">الاسم الثلاثي</th>
+              <th class="py-3.5 px-3 font-extrabold">الرقم الجامعي</th>
+              <th class="py-3.5 px-3.5 font-extrabold min-w-[160px]">الكلية</th>
+              <th class="py-3.5 px-3.5 font-extrabold min-w-[160px]">الفئة</th>
+              <th class="py-3.5 px-3 font-extrabold whitespace-nowrap">الأسبوع</th>
+              <th class="py-3.5 px-3.5 font-extrabold min-w-[170px]">مقر العمادة</th>
+              <th class="py-3.5 px-3.5 font-extrabold min-w-[170px]">خدمات A4</th>
+              <th class="py-3.5 px-3 font-extrabold whitespace-nowrap">إجمالي الساعات</th>
+              <th class="py-3.5 px-3 font-extrabold whitespace-nowrap">حالة الاعتماد</th>
+              <th id="th-supervisor-actions" class="hidden py-3.5 px-3.5 font-extrabold text-center whitespace-nowrap">إجراءات المشرفة</th>
+            </tr>
+          </thead>
+          <tbody id="records-table-body" class="divide-y divide-pnu-border bg-white"></tbody>
+        </table>
       </div>
     </section>
   </main>
 
+  <!-- التذييل -->
   <footer class="bg-white border-t border-pnu-border py-5 px-4 text-center text-xs sm:text-sm text-pnu-muted">
-    منظومة التفعيل الأسبوعي — المجلس الاستشاري الطلابي | جامعة الأميرة نورة بنت عبدالرحمن
+    منظومة تفعيل مقرات المجلس الاستشاري الطلابي • جامعة الأميرة نورة بنت عبدالرحمن — <span class="font-bold text-pnu-dark">نحو مشاركة طلابية منظمة وأثر مستمر</span>
   </footer>
 
   <!-- نافذة إدخال الرمز السري للمشرفة (2005) -->
-  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 border border-pnu-border shadow-xl animate-modal space-y-4">
+  <div id="supervisor-pin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 border border-pnu-border shadow-xl modal-anim space-y-4">
       <div class="flex items-center justify-between">
-        <h3 id="pin-modal-title" class="text-lg font-extrabold text-pnu-tealDark">دخول وضع الإشراف</h3>
-        <button type="button" onclick="closePinModal()" class="text-pnu-muted hover:text-pnu-text text-lg font-bold px-2 cursor-pointer" aria-label="إغلاق">✕</button>
+        <h3 id="pin-title" class="text-lg font-extrabold text-pnu-dark">دخول وضع المشرفة</h3>
+        <button type="button" onclick="closePinModal()" class="text-pnu-muted hover:text-pnu-text font-bold px-2 cursor-pointer" aria-label="إغلاق">✕</button>
       </div>
-      <p class="text-xs sm:text-sm text-pnu-muted">يرجى إدخال الرمز السري الخاص بالمشرفة لإظهار لوحة التحكم وأدوات الإدارة.</p>
-      <form onsubmit="verifyPinSubmit(event)" class="space-y-3">
+      <p class="text-xs sm:text-sm text-pnu-muted">أدخلي الرمز السري للمشرفة لتفعيل أدوات الاعتماد، الحذف، والتصدير.</p>
+      <form onsubmit="submitSupervisorPin(event)" class="space-y-3">
         <div>
-          <label for="pin-input" class="block text-xs font-bold text-pnu-text mb-1">الرمز السري</label>
+          <label for="supervisor-pin-field" class="block text-xs font-bold text-pnu-text mb-1">الرمز السري</label>
           <input
-            id="pin-input"
+            id="supervisor-pin-field"
             type="password"
             inputmode="numeric"
             maxlength="10"
             placeholder="••••"
-            class="w-full rounded-xl border border-pnu-border bg-pnu-bg px-3.5 py-2.5 text-center text-base font-extrabold tracking-widest focus:outline-none focus:ring-2 focus:ring-pnu-teal"
+            class="w-full rounded-xl border border-pnu-border bg-pnu-mint/60 px-3.5 py-2.5 text-center text-base font-extrabold tracking-widest focus:outline-none focus:ring-2 focus:ring-pnu-brand"
           />
-          <p id="pin-error-msg" class="hidden text-xs font-bold text-rose-600 mt-1.5">الرمز السري غير صحيح. يرجى المحاولة مرة أخرى.</p>
+          <p id="pin-invalid-error" class="hidden text-xs font-bold text-rose-600 mt-1.5">الرمز السري غير صحيح، يرجى المحاولة مجدداً.</p>
         </div>
         <div class="flex items-center justify-end gap-2 pt-2">
           <button type="button" onclick="closePinModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-pnu-muted hover:bg-slate-100 cursor-pointer">إلغاء</button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-pnu-teal hover:bg-pnu-tealDark text-white cursor-pointer">تأكيد الدخول</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-pnu-brand hover:bg-pnu-dark text-white cursor-pointer">تأكيد الدخول</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- نافذة تأكيد إفراغ الجدول -->
-  <div id="clear-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-rose-200 shadow-xl animate-modal space-y-4">
-      <div class="flex items-center gap-2.5 text-rose-700">
-        <span class="w-9 h-9 rounded-xl bg-rose-50 flex items-center justify-center font-extrabold">!</span>
-        <h3 id="clear-modal-title" class="text-lg font-extrabold">تأكيد إفراغ الجدول</h3>
-      </div>
-      <p class="text-sm text-pnu-muted leading-relaxed">
-        سيؤدي هذا الإجراء إلى حذف جميع السجلات المعروضة والمحفوظة محلياً في المتصفح. يُنصح بتصدير ملف <strong class="text-pnu-text">Excel (.xlsx)</strong> أولاً قبل المتابعة.
-      </p>
-      <div class="flex items-center justify-end gap-2.5 pt-2">
-        <button type="button" onclick="closeClearTableModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-pnu-muted hover:bg-slate-100 cursor-pointer">تراجع</button>
-        <button type="button" onclick="confirmClearTable()" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">نعم، إفراغ الجدول</button>
+  <!-- نافذة تأكيد حذف صف واحد -->
+  <div id="delete-row-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 border border-rose-200 shadow-xl modal-anim space-y-4">
+      <h3 class="text-lg font-extrabold text-rose-700">تأكيد حذف السجل</h3>
+      <p id="delete-row-desc" class="text-sm text-pnu-muted leading-relaxed">هل أنتِ متأكدة من حذف هذا السجل نهائياً؟</p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeDeleteRowModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-pnu-muted hover:bg-slate-100 cursor-pointer">تراجع</button>
+        <button type="button" onclick="confirmDeleteSingleRow()" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">نعم، حذف السجل</button>
       </div>
     </div>
   </div>
 
-  <!-- حاوية الإشعارات -->
-  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"></div>
+  <!-- نافذة إفراغ الجدول (الخطوة 1: تأكيد أول) -->
+  <div id="clear-step1-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-amber-300 shadow-xl modal-anim space-y-4">
+      <div class="flex items-center gap-2.5 text-amber-700">
+        <span class="w-9 h-9 rounded-xl bg-amber-100 flex items-center justify-center font-extrabold">!</span>
+        <h3 class="text-lg font-extrabold">تأكيد أول: إفراغ الجدول بالكامل</h3>
+      </div>
+      <p class="text-sm text-pnu-muted leading-relaxed">
+        أنتِ على وشك مسح جميع السجلات المحفوظة في المنظومة. يُنصح بتصدير نسخة <strong class="text-pnu-text">Excel (.xlsx)</strong> أولاً للاحتفاظ بها.
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeClearStep1Modal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-pnu-muted hover:bg-slate-100 cursor-pointer">إلغاء</button>
+        <button type="button" onclick="proceedToClearStep2()" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-600 hover:bg-amber-700 text-white cursor-pointer">متابعة للتأكيد النهائي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إفراغ الجدول (الخطوة 2: تأكيد نهائي مزدوج) -->
+  <div id="clear-step2-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border-2 border-rose-500 shadow-xl modal-anim space-y-4">
+      <h3 class="text-lg font-extrabold text-rose-700">التأكيد النهائي للحذف الشامل</h3>
+      <p class="text-xs sm:text-sm text-pnu-muted leading-relaxed">
+        اكتبي كلمة <strong class="text-rose-700 font-extrabold">حذف</strong> في الحقل أدناه لتأكيد إفراغ كافة سجلات الجدول بشكل نهائي:
+      </p>
+      <input
+        id="clear-confirm-word-input"
+        type="text"
+        placeholder="اكتبي كلمة: حذف"
+        class="w-full rounded-xl border border-rose-300 bg-rose-50/40 px-3.5 py-2 text-center text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-rose-500"
+      />
+      <p id="clear-word-error" class="hidden text-xs font-bold text-rose-600">يرجى كتابة كلمة «حذف» بشكل صحيح للمتابعة.</p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeClearStep2Modal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-pnu-muted hover:bg-slate-100 cursor-pointer">تراجع</button>
+        <button type="button" onclick="executeFinalClearAll()" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">تأكيد الإفراغ النهائي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- حاوية الإشعارات المنبثقة (Toast) -->
+  <div id="toast-area" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <script>
     // =========================================================================
-    // الثوابت والإعدادات الرئيسية
+    // الثوابت ومفاتيح التخزين
     // =========================================================================
-    const SUPERVISOR_PIN = '2005';
-    const STORAGE_KEY_REGS = 'pnu_sac_registrations_v3';
-    const STORAGE_KEY_WEBHOOK = 'pnu_sac_power_automate_url_v3';
-    const DEFAULT_POWER_AUTOMATE_URL = 'https://defaulte542adedac814c4789dd19523ba82e.e5.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/10/workflows/969c232bd7594dacb92bb40c4c9237c1/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tS0W_LPt3q72BftEH_-SUyhgcoj32AtGZM9SoBgjooo';
+    const SUPERVISOR_PIN_CODE = '2005';
+    const STORAGE_RECORDS_KEY = 'pnu_activation_records_v2';
+    const STORAGE_WEBHOOK_KEY = 'pnu_activation_webhook_url_v2';
 
-    const DAYS_ORDER = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+    const WEEK_DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
 
-    // أوقات من 8:00 ص إلى 3:00 م بفواصل نصف ساعة
-    const TIME_SLOTS = [
-      { label: '8:00 ص', minutes: 8 * 60 },
-      { label: '8:30 ص', minutes: 8 * 60 + 30 },
-      { label: '9:00 ص', minutes: 9 * 60 },
-      { label: '9:30 ص', minutes: 9 * 60 + 30 },
+    // فترات زمنية بفواصل 30 دقيقة من 08:00 ص إلى 03:00 م
+    const TIME_OPTIONS = [
+      { label: '08:00 ص', minutes: 8 * 60 },
+      { label: '08:30 ص', minutes: 8 * 60 + 30 },
+      { label: '09:00 ص', minutes: 9 * 60 },
+      { label: '09:30 ص', minutes: 9 * 60 + 30 },
       { label: '10:00 ص', minutes: 10 * 60 },
       { label: '10:30 ص', minutes: 10 * 60 + 30 },
       { label: '11:00 ص', minutes: 11 * 60 },
       { label: '11:30 ص', minutes: 11 * 60 + 30 },
       { label: '12:00 م', minutes: 12 * 60 },
       { label: '12:30 م', minutes: 12 * 60 + 30 },
-      { label: '1:00 م', minutes: 13 * 60 },
-      { label: '1:30 م', minutes: 13 * 60 + 30 },
-      { label: '2:00 م', minutes: 14 * 60 },
-      { label: '2:30 م', minutes: 14 * 60 + 30 },
-      { label: '3:00 م', minutes: 15 * 60 }
+      { label: '01:00 م', minutes: 13 * 60 },
+      { label: '01:30 م', minutes: 13 * 60 + 30 },
+      { label: '02:00 م', minutes: 14 * 60 },
+      { label: '02:30 م', minutes: 14 * 60 + 30 },
+      { label: '03:00 م', minutes: 15 * 60 }
     ];
 
-    let registrations = [];
-    let isSupervisorMode = false;
-    let selectedDeanDays = new Set();
-    let selectedA4Days = new Set();
+    let records = [];
+    let isSupervisorUnlocked = false;
+    let pendingDeleteId = null;
 
     // =========================================================================
-    // التهيئة عند تحميل الصفحة
+    // تهيئة التطبيق عند التحميل
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       try {
-        buildDayChips('dean-days-group', selectedDeanDays, 'teal');
-        buildDayChips('a4-days-group', selectedA4Days, 'gold');
-        populateTimeSelects('dean-start', 'dean-end', '8:00 ص', '10:00 ص');
-        populateTimeSelects('a4-start', 'a4-end', '10:00 ص', '12:00 م');
-        loadSavedState();
-        recalculateHours();
-        renderAll();
+        renderDayCheckboxes('dean-days-checkboxes', 'dean-day', 'teal');
+        renderDayCheckboxes('a4-days-checkboxes', 'a4-day', 'gold');
+        populateTimeDropdowns('dean-start-time', 'dean-end-time', '08:00 ص', '10:00 ص');
+        populateTimeDropdowns('a4-start-time', 'a4-end-time', '10:00 ص', '12:00 م');
+
+        initializeRecordsStorage();
+        initializeWebhookStorage();
+        refreshAffiliatedRepDatalist();
+        handleRoleChange();
+        calculateLiveHours();
+        renderTableAndKpis();
       } catch (err) {
-        console.error('خطأ أثناء تهيئة المنظومة:', err);
-        showToast('حدث خطأ أثناء تحميل المنظومة.', 'error');
+        console.error('Initialization error:', err);
+        showToast('حدث خطأ أثناء تهيئة الصفحة.', 'error');
       }
     });
 
-    function buildDayChips(containerId, targetSet, theme) {
+    /**
+     * إنشاء خانات اختيار الأيام (الأحد - الخميس)
+     */
+    function renderDayCheckboxes(containerId, inputName, theme) {
       const container = document.getElementById(containerId);
       if (!container) return;
       container.innerHTML = '';
 
-      DAYS_ORDER.forEach((day) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.day = day;
-        btn.textContent = day;
-        btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-pnu-text border-pnu-border hover:border-pnu-teal';
-        btn.addEventListener('click', () => {
-          if (targetSet.has(day)) {
-            targetSet.delete(day);
-          } else {
-            targetSet.add(day);
-          }
-          updateDayChipsVisual(containerId, targetSet, theme);
-          recalculateHours();
+      WEEK_DAYS.forEach((day) => {
+        const label = document.createElement('label');
+        label.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-pnu-border bg-white text-xs font-bold text-pnu-text cursor-pointer select-none hover:border-pnu-brand transition';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.name = inputName;
+        checkbox.value = day;
+        checkbox.className = theme === 'gold' ? 'w-3.5 h-3.5 accent-[#C59B27] cursor-pointer' : 'w-3.5 h-3.5 accent-[#008287] cursor-pointer';
+        checkbox.addEventListener('change', () => {
+          updateCheckboxLabelHighlight(label, checkbox.checked, theme);
+          calculateLiveHours();
         });
-        container.appendChild(btn);
+
+        const span = document.createElement('span');
+        span.textContent = day;
+
+        label.appendChild(checkbox);
+        label.appendChild(span);
+        container.appendChild(label);
       });
     }
 
-    function updateDayChipsVisual(containerId, targetSet, theme) {
-      const container = document.getElementById(containerId);
-      if (!container) return;
-      const buttons = container.querySelectorAll('button[data-day]');
-      buttons.forEach((btn) => {
-        const isSelected = targetSet.has(btn.dataset.day);
-        if (theme === 'gold') {
-          btn.className = isSelected
-            ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-pnu-gold text-white border-pnu-gold shadow-xs'
-            : 'px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-pnu-text border-pnu-gold/40 hover:border-pnu-gold';
-        } else {
-          btn.className = isSelected
-            ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer bg-pnu-teal text-white border-pnu-teal shadow-xs'
-            : 'px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer bg-white text-pnu-text border-pnu-border hover:border-pnu-teal';
-        }
+    function updateCheckboxLabelHighlight(label, checked, theme) {
+      if (checked) {
+        label.className = theme === 'gold'
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-pnu-gold bg-pnu-goldLight text-xs font-extrabold text-[#7C5D0E] cursor-pointer select-none transition'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-pnu-brand bg-[#E1F3F3] text-xs font-extrabold text-pnu-dark cursor-pointer select-none transition';
+      } else {
+        label.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-pnu-border bg-white text-xs font-bold text-pnu-text cursor-pointer select-none hover:border-pnu-brand transition';
+      }
+    }
+
+    function populateTimeDropdowns(startId, endId, defaultStart, defaultEnd) {
+      const startEl = document.getElementById(startId);
+      const endEl = document.getElementById(endId);
+      if (!startEl || !endEl) return;
+
+      startEl.innerHTML = '';
+      endEl.innerHTML = '';
+
+      TIME_OPTIONS.forEach((slot) => {
+        const opt1 = document.createElement('option');
+        opt1.value = slot.minutes;
+        opt1.textContent = slot.label;
+        opt1.dataset.label = slot.label;
+        if (slot.label === defaultStart) opt1.selected = true;
+        startEl.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = slot.minutes;
+        opt2.textContent = slot.label;
+        opt2.dataset.label = slot.label;
+        if (slot.label === defaultEnd) opt2.selected = true;
+        endEl.appendChild(opt2);
       });
     }
 
-    function populateTimeSelects(startId, endId, defaultStartLabel, defaultEndLabel) {
-      const startSel = document.getElementById(startId);
-      const endSel = document.getElementById(endId);
-      if (!startSel || !endSel) return;
-
-      startSel.innerHTML = '';
-      endSel.innerHTML = '';
-
-      TIME_SLOTS.forEach((slot) => {
-        const optStart = document.createElement('option');
-        optStart.value = slot.minutes;
-        optStart.textContent = slot.label;
-        optStart.dataset.label = slot.label;
-        if (slot.label === defaultStartLabel) optStart.selected = true;
-        startSel.appendChild(optStart);
-
-        const optEnd = document.createElement('option');
-        optEnd.value = slot.minutes;
-        optEnd.textContent = slot.label;
-        optEnd.dataset.label = slot.label;
-        if (slot.label === defaultEndLabel) optEnd.selected = true;
-        endSel.appendChild(optEnd);
-      });
+    function getCheckedDays(name) {
+      return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
     }
 
-    function getSelectTimeLabel(selectId) {
+    function getSelectedTimeText(selectId) {
       const sel = document.getElementById(selectId);
       if (!sel || sel.selectedIndex < 0) return '';
       return sel.options[sel.selectedIndex].dataset.label || sel.options[sel.selectedIndex].textContent;
     }
 
-    /**
-     * حساب الساعات تلقائياً لمقر العمادة وخدمات A4 والإجمالي
-     */
-    function recalculateHours() {
-      const deanStartMin = Number(document.getElementById('dean-start').value);
-      const deanEndMin = Number(document.getElementById('dean-end').value);
-      const a4StartMin = Number(document.getElementById('a4-start').value);
-      const a4EndMin = Number(document.getElementById('a4-end').value);
-
-      const errDean = document.getElementById('err-dean-time');
-      const errA4 = document.getElementById('err-a4-time');
-
-      let deanHours = 0;
-      if (selectedDeanDays.size > 0) {
-        if (deanEndMin > deanStartMin) {
-          const dailyHours = (deanEndMin - deanStartMin) / 60;
-          deanHours = Number((dailyHours * selectedDeanDays.size).toFixed(2));
-          errDean.classList.add('hidden');
-        } else {
-          errDean.classList.remove('hidden');
+    // =========================================================================
+    // بيانات التخزين الأولية والتجريبية
+    // =========================================================================
+    function initializeRecordsStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_RECORDS_KEY);
+        if (saved !== null) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            records = parsed;
+            return;
+          }
         }
-      } else {
-        errDean.classList.add('hidden');
+      } catch (e) {
+        console.warn('تعذر قراءة التخزين المحلي:', e);
       }
 
-      let a4Hours = 0;
-      if (selectedA4Days.size > 0) {
-        if (a4EndMin > a4StartMin) {
-          const dailyHours = (a4EndMin - a4StartMin) / 60;
-          a4Hours = Number((dailyHours * selectedA4Days.size).toFixed(2));
-          errA4.classList.add('hidden');
+      // بيانات توضيحية أولية عند أول زيارة (1 ممثلة كلية + 1 صديقة تابعة لها)
+      records = [
+        {
+          id: 'seed_rep_1',
+          name: 'سارة محمد عبدالله القحطاني',
+          studentId: '445001122',
+          college: 'كلية علوم الحاسب والمعلومات',
+          role: 'ممثلة كلية',
+          affiliatedRep: '',
+          week: 'الأسبوع 14',
+          deanDays: ['الأحد', 'الثلاثاء'],
+          deanTime: '08:00 ص - 10:00 ص',
+          deanHours: 4.0,
+          a4Days: ['الأربعاء'],
+          a4Time: '10:00 ص - 12:00 م',
+          a4Hours: 2.0,
+          totalHours: 6.0,
+          status: 'معتمد',
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 'seed_friend_1',
+          name: 'رهف خالد سعد العتيبي',
+          studentId: '445008899',
+          college: 'كلية علوم الحاسب والمعلومات',
+          role: 'صديقة',
+          affiliatedRep: 'سارة محمد عبدالله القحطاني',
+          week: 'الأسبوع 14',
+          deanDays: [],
+          deanTime: '—',
+          deanHours: 0.0,
+          a4Days: ['الاثنين'],
+          a4Time: '10:00 ص - 12:00 م',
+          a4Hours: 2.0,
+          totalHours: 2.0,
+          status: 'قيد المراجعة',
+          createdAt: new Date().toISOString()
+        }
+      ];
+      persistRecords();
+    }
+
+    function persistRecords() {
+      try {
+        localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(records));
+      } catch (e) {
+        console.error('فشل الحفظ في localStorage:', e);
+      }
+      refreshAffiliatedRepDatalist();
+    }
+
+    function refreshAffiliatedRepDatalist() {
+      const datalist = document.getElementById('registered-reps-datalist');
+      if (!datalist) return;
+      datalist.innerHTML = '';
+
+      const uniqueReps = [...new Set(
+        records
+          .filter((r) => r.role === 'ممثلة كلية' && r.name)
+          .map((r) => r.name.trim())
+      )];
+
+      uniqueReps.forEach((repName) => {
+        const option = document.createElement('option');
+        option.value = repName;
+        datalist.appendChild(option);
+      });
+    }
+
+    // =========================================================================
+    // منطق التبديل بين "ممثلة كلية" و "صديقة" وحساب الساعات
+    // =========================================================================
+    function getSelectedRole() {
+      const checked = document.querySelector('input[name="user-role"]:checked');
+      return checked ? checked.value : 'ممثلة كلية';
+    }
+
+    function handleRoleChange() {
+      const role = getSelectedRole();
+      const isFriend = role === 'صديقة';
+
+      const cardRep = document.getElementById('role-card-rep');
+      const cardFriend = document.getElementById('role-card-friend');
+      const friendExtra = document.getElementById('friend-extra-section');
+      const deanCard = document.getElementById('dean-venue-card');
+      const deanLockedBadge = document.getElementById('dean-locked-badge');
+
+      if (isFriend) {
+        cardFriend.className = 'relative flex items-start gap-3.5 p-4 rounded-2xl border-2 border-pnu-gold bg-pnu-goldLight/70 cursor-pointer transition';
+        cardRep.className = 'relative flex items-start gap-3.5 p-4 rounded-2xl border-2 border-pnu-border bg-white hover:border-pnu-brand/60 cursor-pointer transition';
+
+        friendExtra.classList.remove('hidden');
+
+        // تعطيل قسم مقر العمادة للصديقات وإفراغ اختياراته
+        deanCard.classList.add('opacity-60', 'bg-slate-100');
+        deanCard.classList.remove('bg-pnu-mint/45');
+        deanLockedBadge.classList.remove('hidden');
+
+        document.querySelectorAll('input[name="dean-day"]').forEach((cb) => {
+          cb.checked = false;
+          cb.disabled = true;
+          updateCheckboxLabelHighlight(cb.parentElement, false, 'teal');
+        });
+        document.getElementById('dean-start-time').disabled = true;
+        document.getElementById('dean-end-time').disabled = true;
+      } else {
+        cardRep.className = 'relative flex items-start gap-3.5 p-4 rounded-2xl border-2 border-pnu-brand bg-pnu-mint/70 cursor-pointer transition';
+        cardFriend.className = 'relative flex items-start gap-3.5 p-4 rounded-2xl border-2 border-pnu-border bg-white hover:border-pnu-gold/70 cursor-pointer transition';
+
+        friendExtra.classList.add('hidden');
+        document.getElementById('err-affiliated-rep').classList.add('hidden');
+
+        // تفعيل قسم مقر العمادة للممثلات
+        deanCard.classList.remove('opacity-60', 'bg-slate-100');
+        deanCard.classList.add('bg-pnu-mint/45');
+        deanLockedBadge.classList.add('hidden');
+
+        document.querySelectorAll('input[name="dean-day"]').forEach((cb) => {
+          cb.disabled = false;
+        });
+        document.getElementById('dean-start-time').disabled = false;
+        document.getElementById('dean-end-time').disabled = false;
+      }
+
+      calculateLiveHours();
+    }
+
+    function calculateLiveHours() {
+      const role = getSelectedRole();
+      const isFriend = role === 'صديقة';
+
+      const deanDays = isFriend ? [] : getCheckedDays('dean-day');
+      const deanStart = Number(document.getElementById('dean-start-time').value);
+      const deanEnd = Number(document.getElementById('dean-end-time').value);
+      const errDeanTime = document.getElementById('err-dean-time');
+
+      let deanHours = 0;
+      if (deanDays.length > 0) {
+        if (deanEnd > deanStart) {
+          deanHours = Number((((deanEnd - deanStart) / 60) * deanDays.length).toFixed(2));
+          errDeanTime.classList.add('hidden');
         } else {
-          errA4.classList.remove('hidden');
+          errDeanTime.classList.remove('hidden');
         }
       } else {
-        errA4.classList.add('hidden');
+        errDeanTime.classList.add('hidden');
+      }
+
+      const a4Days = getCheckedDays('a4-day');
+      const a4Start = Number(document.getElementById('a4-start-time').value);
+      const a4End = Number(document.getElementById('a4-end-time').value);
+      const errA4Time = document.getElementById('err-a4-time');
+
+      let a4Hours = 0;
+      if (a4Days.length > 0) {
+        if (a4End > a4Start) {
+          a4Hours = Number((((a4End - a4Start) / 60) * a4Days.length).toFixed(2));
+          errA4Time.classList.add('hidden');
+        } else {
+          errA4Time.classList.remove('hidden');
+        }
+      } else {
+        errA4Time.classList.add('hidden');
       }
 
       const totalHours = Number((deanHours + a4Hours).toFixed(2));
 
-      document.getElementById('dean-hours-badge').textContent = deanHours.toFixed(1);
-      document.getElementById('a4-hours-badge').textContent = a4Hours.toFixed(1);
-      document.getElementById('calc-dean-hours').textContent = deanHours.toFixed(1);
-      document.getElementById('calc-a4-hours').textContent = a4Hours.toFixed(1);
-      document.getElementById('calc-total-hours').textContent = totalHours.toFixed(1);
+      document.getElementById('dean-live-hours').textContent = deanHours.toFixed(1);
+      document.getElementById('a4-live-hours').textContent = a4Hours.toFixed(1);
+      document.getElementById('summary-dean-hours').textContent = deanHours.toFixed(1);
+      document.getElementById('summary-a4-hours').textContent = a4Hours.toFixed(1);
+      document.getElementById('total-live-hours').textContent = `${totalHours.toFixed(1)} ساعة`;
 
-      return { deanHours, a4Hours, totalHours };
+      // إظهار الملاحظة غير المانعة للصديقة إذا كانت الساعات أقل من 2
+      const friendNotice = document.getElementById('friend-under-hours-notice');
+      if (isFriend && totalHours < 2) {
+        friendNotice.classList.remove('hidden');
+      } else {
+        friendNotice.classList.add('hidden');
+      }
+
+      return { deanDays, deanHours, a4Days, a4Hours, totalHours };
     }
 
-    function sanitizeStudentId(input) {
+    function handleStudentIdInput(input) {
       input.value = input.value.replace(/[^0-9]/g, '').slice(0, 9);
-      const errId = document.getElementById('err-id');
+      const err = document.getElementById('err-student-id');
       if (input.value.length === 9) {
+        err.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // حفظ التسجيل الجديد
+    // =========================================================================
+    async function handleRegistrationSubmit(event) {
+      event.preventDefault();
+
+      const role = getSelectedRole();
+      const isFriend = role === 'صديقة';
+      const affiliatedRep = document.getElementById('affiliated-rep-input').value.trim();
+      const name = document.getElementById('student-name').value.trim();
+      const studentId = document.getElementById('student-id').value.trim();
+      const college = document.getElementById('student-college').value;
+      const week = document.getElementById('academic-week').value;
+
+      let valid = true;
+
+      // التحقق من اسم الممثلة التابعة في حال اختيار "صديقة"
+      const errAffiliated = document.getElementById('err-affiliated-rep');
+      if (isFriend && affiliatedRep.length < 3) {
+        errAffiliated.classList.remove('hidden');
+        valid = false;
+      } else {
+        errAffiliated.classList.add('hidden');
+      }
+
+      // الاسم الثلاثي
+      const errName = document.getElementById('err-student-name');
+      if (name.split(/\s+/).filter(Boolean).length < 3) {
+        errName.classList.remove('hidden');
+        valid = false;
+      } else {
+        errName.classList.add('hidden');
+      }
+
+      // الرقم الجامعي (9 أرقام)
+      const errId = document.getElementById('err-student-id');
+      if (!/^\d{9}$/.test(studentId)) {
+        errId.classList.remove('hidden');
+        valid = false;
+      } else {
         errId.classList.add('hidden');
       }
-    }
 
-    // =========================================================================
-    // التخزين المحلي وإدارة رابط Power Automate
-    // =========================================================================
-    function loadSavedState() {
-      try {
-        const rawRegs = localStorage.getItem(STORAGE_KEY_REGS);
-        if (rawRegs) {
-          const parsed = JSON.parse(rawRegs);
-          if (Array.isArray(parsed)) registrations = parsed;
-        }
-      } catch (e) {
-        registrations = [];
-      }
-
-      let webhookUrl = DEFAULT_POWER_AUTOMATE_URL;
-      try {
-        const storedUrl = localStorage.getItem(STORAGE_KEY_WEBHOOK);
-        if (storedUrl !== null && storedUrl.trim() !== '') {
-          webhookUrl = storedUrl.trim();
-        } else {
-          localStorage.setItem(STORAGE_KEY_WEBHOOK, DEFAULT_POWER_AUTOMATE_URL);
-        }
-      } catch (e) {}
-
-      const urlInput = document.getElementById('power-automate-url');
-      if (urlInput) urlInput.value = webhookUrl;
-      updateCloudStatusIndicator(webhookUrl);
-    }
-
-    function saveRegistrationsToStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY_REGS, JSON.stringify(registrations));
-      } catch (e) {
-        console.error('تعذر الحفظ محلياً:', e);
-      }
-    }
-
-    function getActiveWebhookUrl() {
-      const input = document.getElementById('power-automate-url');
-      if (input && input.value.trim() !== '') return input.value.trim();
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY_WEBHOOK);
-        if (saved && saved.trim() !== '') return saved.trim();
-      } catch (e) {}
-      return DEFAULT_POWER_AUTOMATE_URL;
-    }
-
-    function saveWebhookUrl() {
-      const input = document.getElementById('power-automate-url');
-      const val = (input ? input.value : '').trim();
-      try {
-        localStorage.setItem(STORAGE_KEY_WEBHOOK, val);
-      } catch (e) {}
-      updateCloudStatusIndicator(val);
-      showToast('تم حفظ رابط الربط السحابي بنجاح.', 'success');
-    }
-
-    function updateCloudStatusIndicator(url) {
-      const badge = document.getElementById('cloud-status-text');
-      if (!badge) return;
-      if (url && url.startsWith('http')) {
-        badge.textContent = 'الربط السحابي نشط (Power Automate)';
-        badge.className = 'text-xs font-bold text-emerald-700 mt-1';
+      // الكلية
+      const errCollege = document.getElementById('err-student-college');
+      if (!college) {
+        errCollege.classList.remove('hidden');
+        valid = false;
       } else {
-        badge.textContent = 'الربط السحابي غير مضبوط';
-        badge.className = 'text-xs font-bold text-amber-700 mt-1';
+        errCollege.classList.add('hidden');
       }
+
+      // الأسبوع
+      const errWeek = document.getElementById('err-academic-week');
+      if (!week) {
+        errWeek.classList.remove('hidden');
+        valid = false;
+      } else {
+        errWeek.classList.add('hidden');
+      }
+
+      const { deanDays, deanHours, a4Days, a4Hours, totalHours } = calculateLiveHours();
+
+      // التحقق من اختيار يوم واحد على الأقل
+      const errNoVenue = document.getElementById('err-no-venue-selected');
+      if (deanDays.length === 0 && a4Days.length === 0) {
+        errNoVenue.classList.remove('hidden');
+        valid = false;
+      } else {
+        errNoVenue.classList.add('hidden');
+      }
+
+      if (deanDays.length > 0 && deanHours <= 0) {
+        document.getElementById('err-dean-time').classList.remove('hidden');
+        valid = false;
+      }
+      if (a4Days.length > 0 && a4Hours <= 0) {
+        document.getElementById('err-a4-time').classList.remove('hidden');
+        valid = false;
+      }
+
+      // ملاحظة: لا يتم حظر الصديقة إطلاقاً إذا كانت الساعات أقل من 2 أو أكثر من 2
+      if (!valid) {
+        showToast('يرجى استكمال الحقول المطلوبة والتأكد من صحة الأوقات.', 'error');
+        return;
+      }
+
+      const deanTimeStr = deanDays.length > 0
+        ? `${getSelectedTimeText('dean-start-time')} - ${getSelectedTimeText('dean-end-time')}`
+        : '—';
+
+      const a4TimeStr = a4Days.length > 0
+        ? `${getSelectedTimeText('a4-start-time')} - ${getSelectedTimeText('a4-end-time')}`
+        : '—';
+
+      const newEntry = {
+        id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name,
+        studentId,
+        college,
+        role,
+        affiliatedRep: isFriend ? affiliatedRep : '',
+        week,
+        deanDays: isFriend ? [] : deanDays,
+        deanTime: isFriend ? '—' : deanTimeStr,
+        deanHours: isFriend ? 0 : deanHours,
+        a4Days,
+        a4Time: a4TimeStr,
+        a4Hours,
+        totalHours,
+        status: 'قيد المراجعة',
+        createdAt: new Date().toISOString()
+      };
+
+      records.unshift(newEntry);
+      persistRecords();
+      renderTableAndKpis();
+
+      // محاولة إرسال غير مانعة إلى Webhook في حال ضبطه
+      const webhookUrl = getSavedWebhookUrl();
+      if (webhookUrl) {
+        sendRecordToWebhook(newEntry, webhookUrl).catch(() => {});
+      }
+
+      resetRegistrationForm();
+      showToast(`تم تسجيل (${name}) وحفظ الجدول بنجاح.`, 'success');
+    }
+
+    function resetRegistrationForm() {
+      document.getElementById('activation-form').reset();
+      document.querySelector('input[name="user-role"][value="ممثلة كلية"]').checked = true;
+      document.querySelectorAll('input[name="dean-day"]').forEach((cb) => {
+        cb.checked = false;
+        updateCheckboxLabelHighlight(cb.parentElement, false, 'teal');
+      });
+      document.querySelectorAll('input[name="a4-day"]').forEach((cb) => {
+        cb.checked = false;
+        updateCheckboxLabelHighlight(cb.parentElement, false, 'gold');
+      });
+      populateTimeDropdowns('dean-start-time', 'dean-end-time', '08:00 ص', '10:00 ص');
+      populateTimeDropdowns('a4-start-time', 'a4-end-time', '10:00 ص', '12:00 م');
+
+      [
+        'err-affiliated-rep',
+        'err-student-name',
+        'err-student-id',
+        'err-student-college',
+        'err-academic-week',
+        'err-dean-time',
+        'err-a4-time',
+        'err-no-venue-selected'
+      ].forEach((id) => document.getElementById(id).classList.add('hidden'));
+
+      handleRoleChange();
+      calculateLiveHours();
     }
 
     // =========================================================================
-    // قفل وضع الإشراف بالرمز السري 2005
+    // وضع المشرفة المحمي بالرمز السري (2005)
     // =========================================================================
-    function handleSupervisorButtonClick() {
-      if (isSupervisorMode) {
-        isSupervisorMode = false;
-        applySupervisorVisibility();
-        showToast('تم تسجيل الخروج من وضع الإشراف.', 'info');
+    function handleSupervisorHeaderClick() {
+      if (isSupervisorUnlocked) {
+        isSupervisorUnlocked = false;
+        updateSupervisorUI();
+        showToast('تم الخروج من وضع المشرفة.', 'info');
       } else {
         openPinModal();
       }
     }
 
     function openPinModal() {
-      const modal = document.getElementById('pin-modal');
-      const input = document.getElementById('pin-input');
-      const errMsg = document.getElementById('pin-error-msg');
-      if (errMsg) errMsg.classList.add('hidden');
-      if (input) {
-        input.value = '';
-        modal.classList.remove('hidden');
-        setTimeout(() => input.focus(), 50);
-      }
+      const modal = document.getElementById('supervisor-pin-modal');
+      const input = document.getElementById('supervisor-pin-field');
+      document.getElementById('pin-invalid-error').classList.add('hidden');
+      input.value = '';
+      modal.classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
     }
 
     function closePinModal() {
-      document.getElementById('pin-modal').classList.add('hidden');
+      document.getElementById('supervisor-pin-modal').classList.add('hidden');
     }
 
-    function verifyPinSubmit(event) {
+    function submitSupervisorPin(event) {
       event.preventDefault();
-      const input = document.getElementById('pin-input');
-      const errMsg = document.getElementById('pin-error-msg');
-      const entered = (input.value || '').trim();
+      const input = document.getElementById('supervisor-pin-field');
+      const err = document.getElementById('pin-invalid-error');
 
-      if (entered === SUPERVISOR_PIN) {
-        isSupervisorMode = true;
+      if ((input.value || '').trim() === SUPERVISOR_PIN_CODE) {
+        isSupervisorUnlocked = true;
         closePinModal();
-        applySupervisorVisibility();
-        showToast('تم تفعيل وضع الإشراف بنجاح.', 'success');
+        updateSupervisorUI();
+        showToast('تم تفعيل وضع المشرفة بنجاح.', 'success');
       } else {
-        errMsg.classList.remove('hidden');
+        err.classList.remove('hidden');
         input.focus();
       }
     }
 
-    function applySupervisorVisibility() {
-      const panel = document.getElementById('supervisor-panel');
-      const badge = document.getElementById('supervisor-badge');
-      const btnText = document.getElementById('supervisor-btn-text');
-      const actionsHeader = document.getElementById('actions-col-header');
+    function updateSupervisorUI() {
+      const btn = document.getElementById('supervisor-header-btn');
+      const label = document.getElementById('supervisor-header-btn-label');
+      const toolbar = document.getElementById('supervisor-toolbar-section');
+      const thActions = document.getElementById('th-supervisor-actions');
 
-      if (isSupervisorMode) {
-        panel.classList.remove('hidden');
-        badge.classList.remove('hidden');
-        btnText.textContent = 'خروج الإشراف';
-        actionsHeader.classList.remove('hidden');
+      if (isSupervisorUnlocked) {
+        btn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-glow transition cursor-pointer';
+        label.textContent = 'وضع المشرفة مفعّل — خروج';
+        toolbar.classList.remove('hidden');
+        thActions.classList.remove('hidden');
       } else {
-        panel.classList.add('hidden');
-        badge.classList.add('hidden');
-        btnText.textContent = 'دخول المشرفة';
-        actionsHeader.classList.add('hidden');
+        btn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-extrabold bg-pnu-gold hover:bg-[#B0871E] text-white shadow-glow transition cursor-pointer';
+        label.textContent = 'دخول المشرفة';
+        toolbar.classList.add('hidden');
+        thActions.classList.add('hidden');
       }
 
-      renderDetailedRecords();
+      renderTableAndKpis();
     }
 
     // =========================================================================
-    // إرسال النموذج والإرسال إلى Power Automate
+    // عرض الجدول وتحديث مؤشرات الأداء (KPIs)
     // =========================================================================
-    async function handleFormSubmit(event) {
-      event.preventDefault();
+    function getFilteredRecords() {
+      const search = (document.getElementById('filter-search').value || '').trim().toLowerCase();
+      const week = document.getElementById('filter-week').value;
+      const role = document.getElementById('filter-role').value;
+      const venue = document.getElementById('filter-venue').value;
 
-      const name = document.getElementById('rep-name').value.trim();
-      const studentId = document.getElementById('rep-id').value.trim();
-      const college = document.getElementById('rep-college').value;
-      const week = document.getElementById('rep-week').value;
-      const notes = document.getElementById('rep-notes').value.trim();
-
-      const errName = document.getElementById('err-name');
-      const errId = document.getElementById('err-id');
-      const errCollege = document.getElementById('err-college');
-      const errWeek = document.getElementById('err-week');
-      const errLocation = document.getElementById('err-location');
-
-      let isValid = true;
-
-      if (name.split(/\s+/).filter(Boolean).length < 3) {
-        errName.classList.remove('hidden');
-        isValid = false;
-      } else {
-        errName.classList.add('hidden');
-      }
-
-      if (!/^\d{9}$/.test(studentId)) {
-        errId.classList.remove('hidden');
-        isValid = false;
-      } else {
-        errId.classList.add('hidden');
-      }
-
-      if (!college) {
-        errCollege.classList.remove('hidden');
-        isValid = false;
-      } else {
-        errCollege.classList.add('hidden');
-      }
-
-      if (!week) {
-        errWeek.classList.remove('hidden');
-        isValid = false;
-      } else {
-        errWeek.classList.add('hidden');
-      }
-
-      if (selectedDeanDays.size === 0 && selectedA4Days.size === 0) {
-        errLocation.classList.remove('hidden');
-        isValid = false;
-      } else {
-        errLocation.classList.add('hidden');
-      }
-
-      const { deanHours, a4Hours, totalHours } = recalculateHours();
-
-      if (selectedDeanDays.size > 0 && deanHours <= 0) {
-        document.getElementById('err-dean-time').classList.remove('hidden');
-        isValid = false;
-      }
-      if (selectedA4Days.size > 0 && a4Hours <= 0) {
-        document.getElementById('err-a4-time').classList.remove('hidden');
-        isValid = false;
-      }
-
-      if (!isValid) {
-        showToast('يرجى مراجعة الحقول المطلوبة والتأكد من صحة البيانات.', 'error');
-        return;
-      }
-
-      const orderedDeanDays = DAYS_ORDER.filter((d) => selectedDeanDays.has(d));
-      const orderedA4Days = DAYS_ORDER.filter((d) => selectedA4Days.has(d));
-
-      const deanTimeRange = orderedDeanDays.length > 0
-        ? `${getSelectTimeLabel('dean-start')} - ${getSelectTimeLabel('dean-end')}`
-        : '—';
-
-      const a4TimeRange = orderedA4Days.length > 0
-        ? `${getSelectTimeLabel('a4-start')} - ${getSelectTimeLabel('a4-end')}`
-        : '—';
-
-      const newRecord = {
-        id: 'reg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-        name,
-        studentId,
-        college,
-        week,
-        deanDays: orderedDeanDays,
-        deanTimeRange,
-        deanHours: orderedDeanDays.length > 0 ? deanHours : 0,
-        a4Days: orderedA4Days,
-        a4TimeRange,
-        a4Hours: orderedA4Days.length > 0 ? a4Hours : 0,
-        totalHours,
-        notes,
-        createdAt: new Date().toISOString()
-      };
-
-      registrations.unshift(newRecord);
-      saveRegistrationsToStorage();
-      renderAll();
-
-      const submitBtn = document.getElementById('submit-btn');
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'جاري الحفظ والإرسال...';
-
-      const cloudStatus = await sendRecordToPowerAutomate(newRecord);
-
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'اعتماد التسجيل وإضافته للجدول';
-
-      resetFormFields();
-
-      if (cloudStatus.ok) {
-        showToast(`تم تسجيل (${name}) وإرسال البيانات إلى Power Automate بنجاح.`, 'success');
-      } else {
-        showToast(`تم حفظ تسجيل (${name}) في الجدول؛ ولم يكتمل الإرسال السحابي (${cloudStatus.message}).`, 'info');
-      }
-    }
-
-    function resetFormFields() {
-      document.getElementById('activation-form').reset();
-      selectedDeanDays.clear();
-      selectedA4Days.clear();
-      updateDayChipsVisual('dean-days-group', selectedDeanDays, 'teal');
-      updateDayChipsVisual('a4-days-group', selectedA4Days, 'gold');
-      populateTimeSelects('dean-start', 'dean-end', '8:00 ص', '10:00 ص');
-      populateTimeSelects('a4-start', 'a4-end', '10:00 ص', '12:00 م');
-      ['err-name', 'err-id', 'err-college', 'err-week', 'err-location', 'err-dean-time', 'err-a4-time'].forEach((id) => {
-        document.getElementById(id).classList.add('hidden');
-      });
-      recalculateHours();
-    }
-
-    /**
-     * بناء حمولة البيانات بنفس أسماء الحقول المطلوبة
-     */
-    function buildPowerAutomatePayload(rec) {
-      return {
-        الاسم_الثلاثي: rec.name,
-        الرقم_الجامعي: rec.studentId,
-        الكلية: rec.college,
-        الأسبوع: rec.week,
-        أيام_العمادة: rec.deanDays.join('، ') || 'لا يوجد',
-        وقت_العمادة: rec.deanTimeRange,
-        ساعات_العمادة: Number(rec.deanHours) || 0,
-        أيام_الخدمات_A4: rec.a4Days.join('، ') || 'لا يوجد',
-        وقت_الخدمات_A4: rec.a4TimeRange,
-        ساعات_الخدمات_A4: Number(rec.a4Hours) || 0,
-        إجمالي_الساعات: Number(rec.totalHours) || 0,
-        الملاحظات: rec.notes || '—'
-      };
-    }
-
-    async function sendRecordToPowerAutomate(rec) {
-      const url = getActiveWebhookUrl();
-      if (!url || !url.startsWith('http')) {
-        return { ok: false, message: 'الرابط غير مضبوط' };
-      }
-
-      try {
-        const response = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(buildPowerAutomatePayload(rec))
-        });
-
-        if (response.ok) {
-          return { ok: true, message: 'تم الإرسال بنجاح' };
-        } else {
-          return { ok: false, message: `رمز الاستجابة ${response.status}` };
-        }
-      } catch (err) {
-        return { ok: false, message: 'تعذر الوصول للرابط أو قيود اتصال/ترخيص' };
-      }
-    }
-
-    async function testWebhookConnection() {
-      const sample = {
-        name: 'اختبار ربط المنظومة',
-        studentId: '445000000',
-        college: 'كلية علوم الحاسب والمعلومات',
-        week: 'الأسبوع الرابع عشر',
-        deanDays: ['الأحد'],
-        deanTimeRange: '8:00 ص - 10:00 ص',
-        deanHours: 2,
-        a4Days: [],
-        a4TimeRange: '—',
-        a4Hours: 0,
-        totalHours: 2,
-        notes: 'اختبار اتصال تلقائي من منظومة التفعيل الأسبوعي'
-      };
-
-      showToast('جاري اختبار الإرسال إلى Power Automate...', 'info');
-      const res = await sendRecordToPowerAutomate(sample);
-      if (res.ok) {
-        showToast('نجح اختبار الربط! تحققي من وصول صف الاختبار.', 'success');
-      } else {
-        showToast(`فشل اختبار الربط (${res.message}). تحققي من التدفق أو الرخصة.`, 'error');
-      }
-    }
-
-    async function syncAllRecordsToCloud() {
-      if (registrations.length === 0) {
-        showToast('لا توجد سجلات حالية لمزامنتها.', 'info');
-        return;
-      }
-      showToast(`جاري مزامنة ${registrations.length} سجل...`, 'info');
-      let successCount = 0;
-      for (const rec of registrations) {
-        const res = await sendRecordToPowerAutomate(rec);
-        if (res.ok) successCount++;
-      }
-      showToast(`اكتملت المزامنة: تم إرسال ${successCount} من أصل ${registrations.length} سجل.`, successCount > 0 ? 'success' : 'error');
-    }
-
-    // =========================================================================
-    // الفلترة والعرض في الجدول الأسبوعي والجدول التفصيلي
-    // =========================================================================
-    function getFilteredRegistrations() {
-      const search = (document.getElementById('search-input').value || '').trim().toLowerCase();
-      const weekFilter = document.getElementById('filter-week').value;
-      const collegeFilter = document.getElementById('filter-college').value;
-      const venueFilter = document.getElementById('filter-venue').value;
-
-      return registrations.filter((rec) => {
-        if (weekFilter !== 'ALL' && rec.week !== weekFilter) return false;
-        if (collegeFilter !== 'ALL' && rec.college !== collegeFilter) return false;
-
-        if (venueFilter === 'DEAN' && (!rec.deanDays || rec.deanDays.length === 0)) return false;
-        if (venueFilter === 'A4' && (!rec.a4Days || rec.a4Days.length === 0)) return false;
+      return records.filter((rec) => {
+        if (week !== 'ALL' && rec.week !== week) return false;
+        if (role !== 'ALL' && rec.role !== role) return false;
+        if (venue === 'DEAN' && (!rec.deanDays || rec.deanDays.length === 0)) return false;
+        if (venue === 'A4' && (!rec.a4Days || rec.a4Days.length === 0)) return false;
 
         if (search) {
-          const matchName = (rec.name || '').toLowerCase().includes(search);
-          const matchId = (rec.studentId || '').toLowerCase().includes(search);
-          const matchCollege = (rec.college || '').toLowerCase().includes(search);
-          if (!matchName && !matchId && !matchCollege) return false;
+          const hay = [
+            rec.name,
+            rec.studentId,
+            rec.college,
+            rec.affiliatedRep || ''
+          ].join(' ').toLowerCase();
+          if (!hay.includes(search)) return false;
         }
-
         return true;
       });
     }
 
-    function renderAll() {
-      const filtered = getFilteredRegistrations();
-      updateStatsCards(filtered);
-      renderWeeklyMatrix(filtered);
-      renderDetailedRecords(filtered);
-    }
+    function renderTableAndKpis() {
+      // تحديث مؤشرات الأداء الكلية
+      const totalCount = records.length;
+      const repsCount = records.filter((r) => r.role === 'ممثلة كلية').length;
+      const friendsCount = records.filter((r) => r.role === 'صديقة').length;
+      const totalHoursAll = records.reduce((acc, r) => acc + (Number(r.totalHours) || 0), 0);
+      const approvedHoursAll = records
+        .filter((r) => r.status === 'معتمد')
+        .reduce((acc, r) => acc + (Number(r.totalHours) || 0), 0);
 
-    function updateStatsCards(list) {
-      let deanSum = 0;
-      let a4Sum = 0;
-      let totalSum = 0;
+      document.getElementById('kpi-total-count').textContent = String(totalCount);
+      document.getElementById('kpi-reps-count').textContent = String(repsCount);
+      document.getElementById('kpi-friends-count').textContent = String(friendsCount);
+      document.getElementById('kpi-total-hours').textContent = totalHoursAll.toFixed(1);
+      document.getElementById('kpi-approved-hours').textContent = approvedHoursAll.toFixed(1);
 
-      list.forEach((rec) => {
-        deanSum += Number(rec.deanHours) || 0;
-        a4Sum += Number(rec.a4Hours) || 0;
-        totalSum += Number(rec.totalHours) || 0;
-      });
+      // عرض الصفوف المصفاة
+      const filtered = getFilteredRecords();
+      document.getElementById('visible-records-badge').textContent = `${filtered.length} سجل معروض`;
 
-      document.getElementById('stat-total-reps').textContent = String(list.length);
-      document.getElementById('stat-dean-hours').textContent = deanSum.toFixed(1);
-      document.getElementById('stat-a4-hours').textContent = a4Sum.toFixed(1);
-      document.getElementById('stat-total-hours').textContent = totalSum.toFixed(1);
-      document.getElementById('filtered-count-badge').textContent = `${list.length} سجل معروض`;
-    }
-
-    function renderWeeklyMatrix(list) {
-      const tbody = document.getElementById('weekly-matrix-body');
-      const venueFilter = document.getElementById('filter-venue').value;
+      const tbody = document.getElementById('records-table-body');
       tbody.innerHTML = '';
 
-      const venues = [];
-      if (venueFilter === 'ALL' || venueFilter === 'DEAN') {
-        venues.push({ key: 'DEAN', label: 'مقر العمادة', badgeClass: 'bg-pnu-tealLight text-pnu-tealDark border-pnu-teal/30' });
-      }
-      if (venueFilter === 'ALL' || venueFilter === 'A4') {
-        venues.push({ key: 'A4', label: 'خدمات A4', badgeClass: 'bg-pnu-goldLight text-pnu-goldDark border-pnu-gold/40' });
-      }
-
-      venues.forEach((venue) => {
-        const tr = document.createElement('tr');
-        tr.className = 'align-top';
-
-        const th = document.createElement('td');
-        th.className = 'p-3.5 font-extrabold bg-pnu-bg/60 border-l border-pnu-border text-pnu-tealDark';
-        th.innerHTML = `<span class="inline-block px-2.5 py-1 rounded-lg border text-xs font-extrabold ${venue.badgeClass}">${escapeHtml(venue.label)}</span>`;
-        tr.appendChild(th);
-
-        DAYS_ORDER.forEach((day, idx) => {
-          const td = document.createElement('td');
-          td.className = `p-2.5 ${idx < DAYS_ORDER.length - 1 ? 'border-l border-pnu-border' : ''} space-y-2`;
-
-          const dayEntries = list.filter((rec) =>
-            venue.key === 'DEAN'
-              ? Array.isArray(rec.deanDays) && rec.deanDays.includes(day)
-              : Array.isArray(rec.a4Days) && rec.a4Days.includes(day)
-          );
-
-          if (dayEntries.length === 0) {
-            td.innerHTML = `<div class="text-center text-xs text-pnu-muted/60 py-4">—</div>`;
-          } else {
-            dayEntries.forEach((rec) => {
-              const timeText = venue.key === 'DEAN' ? rec.deanTimeRange : rec.a4TimeRange;
-              const card = document.createElement('div');
-              card.className = venue.key === 'DEAN'
-                ? 'rounded-xl p-2.5 bg-pnu-tealLight/70 border border-pnu-teal/25 text-xs space-y-1'
-                : 'rounded-xl p-2.5 bg-pnu-goldLight/70 border border-pnu-gold/35 text-xs space-y-1';
-
-              card.innerHTML = `
-                <div class="font-extrabold text-pnu-text leading-snug">${escapeHtml(rec.name)}</div>
-                <div class="text-[11px] font-semibold text-pnu-muted">${escapeHtml(rec.college)}</div>
-                <div class="text-[11px] font-bold text-pnu-tealDark">${escapeHtml(timeText)}</div>
-              `;
-              td.appendChild(card);
-            });
-          }
-
-          tr.appendChild(td);
-        });
-
-        tbody.appendChild(tr);
-      });
-    }
-
-    function renderDetailedRecords(list = getFilteredRegistrations()) {
-      const tbody = document.getElementById('detailed-records-body');
-      const actionsHeader = document.getElementById('actions-col-header');
-      tbody.innerHTML = '';
-
-      if (isSupervisorMode) {
-        actionsHeader.classList.remove('hidden');
-      } else {
-        actionsHeader.classList.add('hidden');
-      }
-
-      if (list.length === 0) {
-        const colSpan = isSupervisorMode ? 9 : 8;
+      if (filtered.length === 0) {
+        const cols = isSupervisorUnlocked ? 11 : 10;
         tbody.innerHTML = `
           <tr>
-            <td colspan="${colSpan}" class="py-8 px-4 text-center text-sm text-pnu-muted">
-              لا توجد سجلات مطابقة لمعايير العرض الحالية.
+            <td colspan="${cols}" class="py-10 px-4 text-center text-sm text-pnu-muted">
+              لا توجد سجلات مطابقة لخيارات البحث والتصفية الحالية.
             </td>
           </tr>
         `;
         return;
       }
 
-      list.forEach((rec) => {
+      filtered.forEach((rec, index) => {
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-pnu-bg/50 transition';
+        tr.className = 'hover:bg-pnu-mint/45 transition';
 
-        const deanSummary = rec.deanDays && rec.deanDays.length > 0
-          ? `<div class="font-bold text-pnu-tealDark">${escapeHtml(rec.deanDays.join('، '))}</div><div class="text-xs text-pnu-muted">${escapeHtml(rec.deanTimeRange)} (${Number(rec.deanHours).toFixed(1)} س)</div>`
+        const isFriend = rec.role === 'صديقة';
+        const roleBadge = isFriend
+          ? `
+            <div class="space-y-1">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-pnu-goldLight text-[#7F5F0D] border border-pnu-gold/40">
+                صديقة
+              </span>
+              ${rec.affiliatedRep ? `<div class="text-[11px] text-pnu-muted font-medium">تابعة لـ: <strong class="text-pnu-dark">${escapeHtml(rec.affiliatedRep)}</strong></div>` : ''}
+            </div>
+          `
+          : `
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#E1F3F3] text-pnu-dark border border-pnu-brand/30">
+              ممثلة كلية
+            </span>
+          `;
+
+        const deanHtml = rec.deanDays && rec.deanDays.length > 0
+          ? `
+            <div class="font-bold text-pnu-dark">${escapeHtml(rec.deanDays.join('، '))}</div>
+            <div class="text-[11px] text-pnu-muted">${escapeHtml(rec.deanTime)} • <strong>${Number(rec.deanHours).toFixed(1)} س</strong></div>
+          `
           : `<span class="text-pnu-muted">—</span>`;
 
-        const a4Summary = rec.a4Days && rec.a4Days.length > 0
-          ? `<div class="font-bold text-pnu-goldDark">${escapeHtml(rec.a4Days.join('، '))}</div><div class="text-xs text-pnu-muted">${escapeHtml(rec.a4TimeRange)} (${Number(rec.a4Hours).toFixed(1)} س)</div>`
+        const a4Html = rec.a4Days && rec.a4Days.length > 0
+          ? `
+            <div class="font-bold text-[#87650E]">${escapeHtml(rec.a4Days.join('، '))}</div>
+            <div class="text-[11px] text-pnu-muted">${escapeHtml(rec.a4Time)} • <strong>${Number(rec.a4Hours).toFixed(1)} س</strong></div>
+          `
           : `<span class="text-pnu-muted">—</span>`;
 
-        let actionCellHtml = '';
-        if (isSupervisorMode) {
-          actionCellHtml = `
-            <td class="py-3 px-3.5 text-center">
-              <button
-                type="button"
-                onclick="deleteSingleRecord('${rec.id}')"
-                class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition cursor-pointer"
-              >
-                حذف
-              </button>
+        const isApproved = rec.status === 'معتمد';
+        const statusBadge = isApproved
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">✓ معتمد</span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">قيد المراجعة</span>`;
+
+        let supervisorActionsCell = '';
+        if (isSupervisorUnlocked) {
+          supervisorActionsCell = `
+            <td class="py-3 px-3.5 text-center whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="toggleRecordApproval('${rec.id}')"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border transition cursor-pointer ${
+                    isApproved
+                      ? 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200'
+                      : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
+                  }"
+                >
+                  ${isApproved ? 'إلغاء الاعتماد' : 'اعتماد'}
+                </button>
+                <button
+                  type="button"
+                  onclick="openDeleteRowModal('${rec.id}')"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition cursor-pointer"
+                >
+                  حذف
+                </button>
+              </div>
             </td>
           `;
         }
 
         tr.innerHTML = `
+          <td class="py-3 px-3 text-center font-bold text-pnu-muted">${index + 1}</td>
           <td class="py-3 px-3.5 font-extrabold text-pnu-text">${escapeHtml(rec.name)}</td>
-          <td class="py-3 px-3.5 font-mono text-xs font-bold text-pnu-tealDark">${escapeHtml(rec.studentId)}</td>
+          <td class="py-3 px-3 font-mono text-xs font-bold text-pnu-dark">${escapeHtml(rec.studentId)}</td>
           <td class="py-3 px-3.5 text-pnu-text">${escapeHtml(rec.college)}</td>
-          <td class="py-3 px-3.5 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-pnu-tealLight text-pnu-tealDark">${escapeHtml(rec.week)}</span></td>
-          <td class="py-3 px-3.5">${deanSummary}</td>
-          <td class="py-3 px-3.5">${a4Summary}</td>
-          <td class="py-3 px-3.5 font-extrabold text-pnu-tealDark whitespace-nowrap">${Number(rec.totalHours).toFixed(1)} س</td>
-          <td class="py-3 px-3.5 text-xs text-pnu-muted max-w-[200px]">${escapeHtml(rec.notes || '—')}</td>
-          ${actionCellHtml}
+          <td class="py-3 px-3.5">${roleBadge}</td>
+          <td class="py-3 px-3 whitespace-nowrap">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-pnu-mint text-pnu-dark border border-pnu-border">${escapeHtml(rec.week)}</span>
+          </td>
+          <td class="py-3 px-3.5">${deanHtml}</td>
+          <td class="py-3 px-3.5">${a4Html}</td>
+          <td class="py-3 px-3 font-extrabold text-pnu-dark whitespace-nowrap">${Number(rec.totalHours).toFixed(1)} س</td>
+          <td class="py-3 px-3 whitespace-nowrap">${statusBadge}</td>
+          ${supervisorActionsCell}
         `;
 
         tbody.appendChild(tr);
@@ -1366,264 +1455,439 @@
     }
 
     // =========================================================================
-    // الحذف والإفراغ (محمي بوضع الإشراف)
+    // إجراءات المشرفة: الاعتماد، الحذف الفردي، والإفراغ المزدوج
     // =========================================================================
-    function deleteSingleRecord(id) {
-      if (!isSupervisorMode) {
-        showToast('هذا الإجراء متاح في وضع الإشراف فقط.', 'error');
-        return;
-      }
-      registrations = registrations.filter((r) => r.id !== id);
-      saveRegistrationsToStorage();
-      renderAll();
+    function toggleRecordApproval(id) {
+      if (!isSupervisorUnlocked) return;
+      const target = records.find((r) => r.id === id);
+      if (!target) return;
+
+      target.status = target.status === 'معتمد' ? 'قيد المراجعة' : 'معتمد';
+      persistRecords();
+      renderTableAndKpis();
+      showToast(
+        target.status === 'معتمد'
+          ? `تم اعتماد تسجيل (${target.name}).`
+          : `تمت إعادة تسجيل (${target.name}) إلى قيد المراجعة.`,
+        'success'
+      );
+    }
+
+    function openDeleteRowModal(id) {
+      if (!isSupervisorUnlocked) return;
+      const target = records.find((r) => r.id === id);
+      if (!target) return;
+      pendingDeleteId = id;
+      document.getElementById('delete-row-desc').textContent = `هل أنتِ متأكدة من حذف سجل (${target.name}) نهائياً؟`;
+      document.getElementById('delete-row-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteRowModal() {
+      pendingDeleteId = null;
+      document.getElementById('delete-row-modal').classList.add('hidden');
+    }
+
+    function confirmDeleteSingleRow() {
+      if (!isSupervisorUnlocked || !pendingDeleteId) return;
+      records = records.filter((r) => r.id !== pendingDeleteId);
+      persistRecords();
+      closeDeleteRowModal();
+      renderTableAndKpis();
       showToast('تم حذف السجل بنجاح.', 'success');
     }
 
-    function openClearTableModal() {
-      if (!isSupervisorMode) {
-        showToast('هذا الإجراء متاح في وضع الإشراف فقط.', 'error');
+    // الإفراغ المزدوج (الخطوة 1 ثم الخطوة 2)
+    function openClearStep1Modal() {
+      if (!isSupervisorUnlocked) return;
+      document.getElementById('clear-step1-modal').classList.remove('hidden');
+    }
+
+    function closeClearStep1Modal() {
+      document.getElementById('clear-step1-modal').classList.add('hidden');
+    }
+
+    function proceedToClearStep2() {
+      closeClearStep1Modal();
+      const input = document.getElementById('clear-confirm-word-input');
+      input.value = '';
+      document.getElementById('clear-word-error').classList.add('hidden');
+      document.getElementById('clear-step2-modal').classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeClearStep2Modal() {
+      document.getElementById('clear-step2-modal').classList.add('hidden');
+    }
+
+    function executeFinalClearAll() {
+      if (!isSupervisorUnlocked) return;
+      const word = (document.getElementById('clear-confirm-word-input').value || '').trim();
+      if (word !== 'حذف') {
+        document.getElementById('clear-word-error').classList.remove('hidden');
         return;
       }
-      document.getElementById('clear-modal').classList.remove('hidden');
-    }
 
-    function closeClearTableModal() {
-      document.getElementById('clear-modal').classList.add('hidden');
-    }
-
-    function confirmClearTable() {
-      if (!isSupervisorMode) return;
-      registrations = [];
-      saveRegistrationsToStorage();
-      closeClearTableModal();
-      renderAll();
-      showToast('تم إفراغ الجدول بنجاح.', 'success');
+      records = [];
+      persistRecords();
+      closeClearStep2Modal();
+      renderTableAndKpis();
+      showToast('تم إفراغ الجدول بالكامل بنجاح.', 'success');
     }
 
     // =========================================================================
-    // تصدير ملف Excel منسق (.xlsx) عبر ExcelJS
+    // الربط السحابي (Power Automate Webhook)
     // =========================================================================
-    async function exportFormattedExcel() {
-      if (!isSupervisorMode) {
-        showToast('التصدير متاح في وضع الإشراف فقط.', 'error');
+    function initializeWebhookStorage() {
+      let url = '';
+      try {
+        url = localStorage.getItem(STORAGE_WEBHOOK_KEY) || '';
+      } catch (e) {}
+      document.getElementById('webhook-url-input').value = url;
+      updateWebhookStatusBadge(url);
+    }
+
+    function getSavedWebhookUrl() {
+      try {
+        return (localStorage.getItem(STORAGE_WEBHOOK_KEY) || '').trim();
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function toggleCloudDrawer() {
+      document.getElementById('cloud-settings-drawer').classList.toggle('hidden');
+    }
+
+    function saveWebhookSettings() {
+      const val = (document.getElementById('webhook-url-input').value || '').trim();
+      try {
+        localStorage.setItem(STORAGE_WEBHOOK_KEY, val);
+      } catch (e) {}
+      updateWebhookStatusBadge(val);
+      showToast('تم حفظ إعدادات الربط السحابي.', 'success');
+    }
+
+    function updateWebhookStatusBadge(url) {
+      const badge = document.getElementById('webhook-status-badge');
+      if (!badge) return;
+      if (url && url.startsWith('http')) {
+        badge.textContent = 'الرابط محفوظ ومفعّل';
+        badge.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else {
+        badge.textContent = 'غير مضبوط';
+        badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-white text-pnu-muted border border-pnu-border';
+      }
+    }
+
+    function mapRecordToCloudJson(rec) {
+      return {
+        الاسم_الثلاثي: rec.name,
+        الرقم_الجامعي: rec.studentId,
+        الكلية: rec.college,
+        الفئة: rec.role,
+        الممثلة_التابعة: rec.affiliatedRep || '—',
+        الأسبوع: rec.week,
+        أيام_العمادة: (rec.deanDays || []).join('، ') || 'لا يوجد',
+        وقت_العمادة: rec.deanTime || '—',
+        ساعات_العمادة: Number(rec.deanHours) || 0,
+        أيام_الخدمات: (rec.a4Days || []).join('، ') || 'لا يوجد',
+        وقت_الخدمات: rec.a4Time || '—',
+        ساعات_الخدمات: Number(rec.a4Hours) || 0,
+        إجمالي_الساعات: Number(rec.totalHours) || 0,
+        الحالة: rec.status
+      };
+    }
+
+    async function sendRecordToWebhook(rec, url) {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(mapRecordToCloudJson(rec))
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return true;
+    }
+
+    async function testWebhookEndpoint() {
+      const url = (document.getElementById('webhook-url-input').value || '').trim();
+      if (!url || !url.startsWith('http')) {
+        showToast('يرجى إدخال رابط HTTP POST صحيح أولاً.', 'error');
         return;
       }
 
+      const testObj = {
+        name: 'اختبار ربط المنظومة',
+        studentId: '445000000',
+        college: 'كلية علوم الحاسب والمعلومات',
+        role: 'ممثلة كلية',
+        affiliatedRep: '',
+        week: 'الأسبوع 14',
+        deanDays: ['الأحد'],
+        deanTime: '08:00 ص - 10:00 ص',
+        deanHours: 2,
+        a4Days: [],
+        a4Time: '—',
+        a4Hours: 0,
+        totalHours: 2,
+        status: 'معتمد'
+      };
+
+      showToast('جاري اختبار الاتصال بـ Power Automate...', 'info');
+      try {
+        await sendRecordToWebhook(testObj, url);
+        showToast('تم إرسال طلب الاختبار بنجاح إلى Power Automate.', 'success');
+      } catch (err) {
+        showToast('تعذر إتمام الاتصال بالرابط (تحققي من صلاحيات التدفق أو الترخيص).', 'error');
+      }
+    }
+
+    async function syncAllRecordsToWebhook() {
+      const url = (document.getElementById('webhook-url-input').value || '').trim();
+      if (!url || !url.startsWith('http')) {
+        showToast('يرجى حفظ رابط Webhook صحيح أولاً.', 'error');
+        return;
+      }
+      if (records.length === 0) {
+        showToast('لا توجد سجلات لمزامنتها.', 'info');
+        return;
+      }
+
+      showToast(`جاري مزامنة ${records.length} سجل...`, 'info');
+      let okCount = 0;
+      for (const rec of records) {
+        try {
+          await sendRecordToWebhook(rec, url);
+          okCount++;
+        } catch (e) {}
+      }
+      showToast(`اكتملت المزامنة: نجح إرسال ${okCount} من أصل ${records.length} سجل.`, okCount > 0 ? 'success' : 'error');
+    }
+
+    // =========================================================================
+    // تصدير ملف Excel منسق بـ 3 أوراق عمل عبر ExcelJS
+    // =========================================================================
+    async function exportStyledExcelWorkbook() {
+      if (!isSupervisorUnlocked) {
+        showToast('التصدير متاح في وضع المشرفة فقط.', 'error');
+        return;
+      }
       if (typeof ExcelJS === 'undefined') {
         showToast('تعذر تحميل مكتبة ExcelJS.', 'error');
         return;
       }
-
-      const dataToExport = getFilteredRegistrations();
-      if (dataToExport.length === 0) {
-        showToast('لا توجد بيانات لتصديرها.', 'info');
+      if (records.length === 0) {
+        showToast('الجدول فارغ حالياً، لا توجد بيانات للتصدير.', 'info');
         return;
       }
 
       try {
-        showToast('جاري إنشاء ملف Excel المنسق (.xlsx)...', 'info');
+        showToast('جاري تجهيز ملف Excel المنسق (.xlsx)...', 'info');
 
         const workbook = new ExcelJS.Workbook();
-        workbook.creator = 'المجلس الاستشاري الطلابي - جامعة الأميرة نورة';
+        workbook.creator = 'المجلس الاستشاري الطلابي - جامعة الأميرة نورة بنت عبدالرحمن';
         workbook.created = new Date();
 
-        const tealHeaderFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF008489' } };
-        const darkTealFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF005F63' } };
-        const goldAccentFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFBF6EC' } };
-        const zebraFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF4F8F8' } };
-
-        const thinBorder = {
-          top: { style: 'thin', color: { argb: 'FFD7E5E6' } },
-          left: { style: 'thin', color: { argb: 'FFD7E5E6' } },
-          bottom: { style: 'thin', color: { argb: 'FFD7E5E6' } },
-          right: { style: 'thin', color: { argb: 'FFD7E5E6' } }
+        const darkHeaderFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF005F63' } };
+        const brandHeaderFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF008287' } };
+        const goldTotalFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFBF6E8' } };
+        const zebraMintFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF2F9F9' } };
+        const borderStyle = {
+          top: { style: 'thin', color: { argb: 'FFD5E7E7' } },
+          left: { style: 'thin', color: { argb: 'FFD5E7E7' } },
+          bottom: { style: 'thin', color: { argb: 'FFD5E7E7' } },
+          right: { style: 'thin', color: { argb: 'FFD5E7E7' } }
         };
 
-        // الورقة 1: الجدول الأسبوعي المرتب
-        const sheetWeekly = workbook.addWorksheet('الجدول الأسبوعي المرتب', {
-          views: [{ rightToLeft: true }]
-        });
+        // ---------------------------------------------------------------------
+        // الورقة 1: سجل_التسجيلات
+        // ---------------------------------------------------------------------
+        const sheet1 = workbook.addWorksheet('سجل_التسجيلات', { views: [{ rightToLeft: true }] });
+        const headers1 = [
+          'الاسم_الثلاثي',
+          'الرقم_الجامعي',
+          'الكلية',
+          'الفئة',
+          'الممثلة_التابعة',
+          'الأسبوع',
+          'أيام_العمادة',
+          'وقت_العمادة',
+          'ساعات_العمادة',
+          'أيام_الخدمات',
+          'وقت_الخدمات',
+          'ساعات_الخدمات',
+          'إجمالي_الساعات',
+          'الحالة'
+        ];
 
-        sheetWeekly.addRow(['المقر', ...DAYS_ORDER]).eachCell((cell) => {
-          cell.font = { name: 'Cairo', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
-          cell.fill = tealHeaderFill;
+        const hRow1 = sheet1.addRow(headers1);
+        hRow1.height = 28;
+        hRow1.eachCell((cell) => {
+          cell.font = { name: 'Tajawal', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
+          cell.fill = darkHeaderFill;
           cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
-          cell.border = thinBorder;
+          cell.border = borderStyle;
         });
-        sheetWeekly.getRow(1).height = 28;
 
-        ['مقر العمادة', 'مقر خدمات A4'].forEach((venueLabel, vIdx) => {
-          const isDean = vIdx === 0;
-          const rowValues = [venueLabel];
+        records.forEach((rec, idx) => {
+          const row = sheet1.addRow([
+            rec.name,
+            rec.studentId,
+            rec.college,
+            rec.role,
+            rec.affiliatedRep || '—',
+            rec.week,
+            (rec.deanDays || []).join('، ') || '—',
+            rec.deanTime || '—',
+            Number(rec.deanHours) || 0,
+            (rec.a4Days || []).join('، ') || '—',
+            rec.a4Time || '—',
+            Number(rec.a4Hours) || 0,
+            Number(rec.totalHours) || 0,
+            rec.status
+          ]);
+          row.height = 24;
+          row.eachCell((cell, colNum) => {
+            cell.font = {
+              name: 'Tajawal',
+              size: 10,
+              bold: colNum === 13,
+              color: { argb: 'FF0F2B2D' }
+            };
+            if (idx % 2 === 1) cell.fill = zebraMintFill;
+            cell.alignment = {
+              vertical: 'middle',
+              horizontal: [2, 4, 6, 9, 12, 13, 14].includes(colNum) ? 'center' : 'right',
+              wrapText: true
+            };
+            cell.border = borderStyle;
+          });
+        });
 
-          DAYS_ORDER.forEach((day) => {
-            const matches = dataToExport.filter((r) =>
-              isDean ? (r.deanDays || []).includes(day) : (r.a4Days || []).includes(day)
+        sheet1.columns = [
+          { width: 28 }, { width: 16 }, { width: 28 }, { width: 15 }, { width: 26 },
+          { width: 15 }, { width: 22 }, { width: 20 }, { width: 15 }, { width: 22 },
+          { width: 20 }, { width: 15 }, { width: 16 }, { width: 15 }
+        ];
+
+        // ---------------------------------------------------------------------
+        // الورقة 2: ملخص_الإحصائيات
+        // ---------------------------------------------------------------------
+        const sheet2 = workbook.addWorksheet('ملخص_الإحصائيات', { views: [{ rightToLeft: true }] });
+        const hRow2 = sheet2.addRow([
+          'الأسبوع_الدراسي',
+          'عدد_الممثلات',
+          'عدد_الصديقات',
+          'ساعات_مقر_العمادة',
+          'ساعات_خدمات_A4',
+          'إجمالي_الساعات'
+        ]);
+        hRow2.height = 28;
+        hRow2.eachCell((cell) => {
+          cell.font = { name: 'Tajawal', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
+          cell.fill = brandHeaderFill;
+          cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+          cell.border = borderStyle;
+        });
+
+        const weeksList = ['الأسبوع 14', 'الأسبوع 15', 'الأسبوع 16', 'الأسبوع 17', 'الأسبوع 18', 'الأسبوع 19'];
+        weeksList.forEach((wk, idx) => {
+          const wkRecords = records.filter((r) => r.week === wk);
+          const repCnt = wkRecords.filter((r) => r.role === 'ممثلة كلية').length;
+          const frdCnt = wkRecords.filter((r) => r.role === 'صديقة').length;
+          const deanHrs = wkRecords.reduce((s, r) => s + (Number(r.deanHours) || 0), 0);
+          const a4Hrs = wkRecords.reduce((s, r) => s + (Number(r.a4Hours) || 0), 0);
+          const rNum = idx + 2;
+
+          const row = sheet2.addRow([
+            wk,
+            repCnt,
+            frdCnt,
+            Number(deanHrs.toFixed(2)),
+            Number(a4Hrs.toFixed(2)),
+            { formula: `SUM(D${rNum}:E${rNum})` }
+          ]);
+          row.height = 23;
+          row.eachCell((cell, colNum) => {
+            cell.font = { name: 'Tajawal', size: 10, bold: colNum === 1 || colNum === 6, color: { argb: 'FF0F2B2D' } };
+            if (idx % 2 === 1) cell.fill = zebraMintFill;
+            cell.alignment = { vertical: 'middle', horizontal: 'center' };
+            cell.border = borderStyle;
+          });
+        });
+
+        const totalSummaryRow = sheet2.addRow([
+          'الإجمالي العام',
+          { formula: 'SUM(B2:B7)' },
+          { formula: 'SUM(C2:C7)' },
+          { formula: 'SUM(D2:D7)' },
+          { formula: 'SUM(E2:E7)' },
+          { formula: 'SUM(F2:F7)' }
+        ]);
+        totalSummaryRow.height = 26;
+        totalSummaryRow.eachCell((cell) => {
+          cell.font = { name: 'Tajawal', size: 11, bold: true, color: { argb: 'FF005F63' } };
+          cell.fill = goldTotalFill;
+          cell.alignment = { vertical: 'middle', horizontal: 'center' };
+          cell.border = borderStyle;
+        });
+
+        sheet2.columns = [
+          { width: 22 }, { width: 16 }, { width: 16 }, { width: 20 }, { width: 20 }, { width: 18 }
+        ];
+
+        // ---------------------------------------------------------------------
+        // الورقة 3: تفاصيل_الأيام
+        // ---------------------------------------------------------------------
+        const sheet3 = workbook.addWorksheet('تفاصيل_الأيام', { views: [{ rightToLeft: true }] });
+        const hRow3 = sheet3.addRow(['المقر / اليوم', ...WEEK_DAYS]);
+        hRow3.height = 28;
+        hRow3.eachCell((cell) => {
+          cell.font = { name: 'Tajawal', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
+          cell.fill = darkHeaderFill;
+          cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+          cell.border = borderStyle;
+        });
+
+        ['مقر العمادة', 'خدمات A4'].forEach((venueName, vIdx) => {
+          const isDeanVenue = vIdx === 0;
+          const rowCells = [venueName];
+
+          WEEK_DAYS.forEach((day) => {
+            const matched = records.filter((r) =>
+              isDeanVenue ? (r.deanDays || []).includes(day) : (r.a4Days || []).includes(day)
             );
-            if (matches.length === 0) {
-              rowValues.push('—');
+            if (matched.length === 0) {
+              rowCells.push('—');
             } else {
-              const lines = matches.map((m) => {
-                const t = isDean ? m.deanTimeRange : m.a4TimeRange;
-                return `${m.name} (${m.college}) [${t}]`;
-              });
-              rowValues.push(lines.join('\n'));
+              rowCells.push(
+                matched
+                  .map((m) => {
+                    const tm = isDeanVenue ? m.deanTime : m.a4Time;
+                    const roleTag = m.role === 'صديقة' ? ' [صديقة]' : '';
+                    return `• ${m.name}${roleTag} (${m.week}) | ${tm}`;
+                  })
+                  .join('\n')
+              );
             }
           });
 
-          const row = sheetWeekly.addRow(rowValues);
-          row.height = 65;
-          row.eachCell((cell, colNumber) => {
+          const row = sheet3.addRow(rowCells);
+          row.height = 75;
+          row.eachCell((cell, colNum) => {
             cell.font = {
-              name: 'Cairo',
+              name: 'Tajawal',
               size: 10,
-              bold: colNumber === 1,
-              color: { argb: colNumber === 1 ? 'FF005F63' : 'FF102A2C' }
+              bold: colNum === 1,
+              color: { argb: colNum === 1 ? 'FF005F63' : 'FF0F2B2D' }
             };
-            cell.fill = colNumber === 1
-              ? (isDean ? zebraFill : goldAccentFill)
-              : (vIdx % 2 === 1 ? zebraFill : { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFFFF' } });
-            cell.alignment = { vertical: 'middle', horizontal: colNumber === 1 ? 'center' : 'right', wrapText: true };
-            cell.border = thinBorder;
+            cell.fill = colNum === 1 ? goldTotalFill : (vIdx % 2 === 1 ? zebraMintFill : { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFFFF' } });
+            cell.alignment = { vertical: 'middle', horizontal: colNum === 1 ? 'center' : 'right', wrapText: true };
+            cell.border = borderStyle;
           });
         });
 
-        sheetWeekly.columns = [
-          { width: 20 },
-          { width: 32 },
-          { width: 32 },
-          { width: 32 },
-          { width: 32 },
-          { width: 32 }
-        ];
-
-        // الورقة 2: كشف الساعات والإحصائيات
-        const sheetHours = workbook.addWorksheet('كشف الساعات والإحصائيات', {
-          views: [{ rightToLeft: true }]
-        });
-
-        const hoursHeaders = ['الاسم الثلاثي', 'الرقم الجامعي', 'الكلية', 'الأسبوع', 'ساعات العمادة', 'ساعات خدمات A4', 'إجمالي الساعات'];
-        sheetHours.addRow(hoursHeaders).eachCell((cell) => {
-          cell.font = { name: 'Cairo', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
-          cell.fill = darkTealFill;
-          cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
-          cell.border = thinBorder;
-        });
-        sheetHours.getRow(1).height = 26;
-
-        dataToExport.forEach((rec, idx) => {
-          const rowNum = idx + 2;
-          const row = sheetHours.addRow([
-            rec.name,
-            rec.studentId,
-            rec.college,
-            rec.week,
-            Number(rec.deanHours) || 0,
-            Number(rec.a4Hours) || 0,
-            { formula: `SUM(E${rowNum}:F${rowNum})` }
-          ]);
-          row.height = 22;
-          row.eachCell((cell, colNum) => {
-            cell.font = { name: 'Cairo', size: 10, bold: colNum === 7, color: { argb: 'FF102A2C' } };
-            if (idx % 2 === 1) cell.fill = zebraFill;
-            cell.alignment = { vertical: 'middle', horizontal: colNum >= 5 ? 'center' : 'right' };
-            cell.border = thinBorder;
-          });
-        });
-
-        const lastDataRow = dataToExport.length + 1;
-        const totalRow = sheetHours.addRow([
-          'المجموع الكلي',
-          '',
-          '',
-          '',
-          { formula: `SUM(E2:E${lastDataRow})` },
-          { formula: `SUM(F2:F${lastDataRow})` },
-          { formula: `SUM(G2:G${lastDataRow})` }
-        ]);
-        totalRow.height = 26;
-        totalRow.eachCell((cell, colNum) => {
-          cell.font = { name: 'Cairo', size: 11, bold: true, color: { argb: 'FF005F63' } };
-          cell.fill = goldAccentFill;
-          cell.alignment = { vertical: 'middle', horizontal: colNum >= 5 ? 'center' : 'right' };
-          cell.border = thinBorder;
-        });
-
-        sheetHours.columns = [
-          { width: 28 },
-          { width: 16 },
-          { width: 30 },
-          { width: 22 },
-          { width: 16 },
-          { width: 18 },
-          { width: 18 }
-        ];
-
-        // الورقة 3: بيانات التسجيل والملاحظات
-        const sheetRaw = workbook.addWorksheet('بيانات التسجيل والملاحظات', {
-          views: [{ rightToLeft: true }]
-        });
-
-        const rawHeaders = [
-          'الاسم الثلاثي',
-          'الرقم الجامعي',
-          'الكلية',
-          'الأسبوع',
-          'أيام العمادة',
-          'وقت العمادة',
-          'ساعات العمادة',
-          'أيام خدمات A4',
-          'وقت خدمات A4',
-          'ساعات خدمات A4',
-          'إجمالي الساعات',
-          'الملاحظات'
-        ];
-
-        sheetRaw.addRow(rawHeaders).eachCell((cell) => {
-          cell.font = { name: 'Cairo', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
-          cell.fill = tealHeaderFill;
-          cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
-          cell.border = thinBorder;
-        });
-        sheetRaw.getRow(1).height = 26;
-
-        dataToExport.forEach((rec, idx) => {
-          const row = sheetRaw.addRow([
-            rec.name,
-            rec.studentId,
-            rec.college,
-            rec.week,
-            (rec.deanDays || []).join('، ') || '—',
-            rec.deanTimeRange || '—',
-            Number(rec.deanHours) || 0,
-            (rec.a4Days || []).join('، ') || '—',
-            rec.a4TimeRange || '—',
-            Number(rec.a4Hours) || 0,
-            Number(rec.totalHours) || 0,
-            rec.notes || '—'
-          ]);
-          row.height = 22;
-          row.eachCell((cell, colNum) => {
-            cell.font = { name: 'Cairo', size: 10, color: { argb: 'FF102A2C' } };
-            if (idx % 2 === 1) cell.fill = zebraFill;
-            cell.alignment = { vertical: 'middle', horizontal: [7, 10, 11].includes(colNum) ? 'center' : 'right', wrapText: true };
-            cell.border = thinBorder;
-          });
-        });
-
-        sheetRaw.columns = [
-          { width: 26 },
-          { width: 15 },
-          { width: 28 },
-          { width: 20 },
-          { width: 22 },
-          { width: 20 },
-          { width: 15 },
-          { width: 22 },
-          { width: 20 },
-          { width: 17 },
-          { width: 16 },
-          { width: 32 }
+        sheet3.columns = [
+          { width: 20 }, { width: 34 }, { width: 34 }, { width: 34 }, { width: 34 }, { width: 34 }
         ];
 
         const buffer = await workbook.xlsx.writeBuffer();
@@ -1632,36 +1896,34 @@
         });
         const downloadUrl = URL.createObjectURL(blob);
         const link = document.createElement('a');
-        const dateStamp = new Date().toISOString().slice(0, 10);
         link.href = downloadUrl;
-        link.download = `التفعيل_الأسبوعي_المجلس_الاستشاري_${dateStamp}.xlsx`;
+        link.download = 'منظومة_التفعيل_الأسبوعي_PNU.xlsx';
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
         URL.revokeObjectURL(downloadUrl);
 
-        showToast('تم تصدير ملف Excel المنسق (.xlsx) بنجاح.', 'success');
+        showToast('تم تحميل ملف منظومة_التفعيل_الأسبوعي_PNU.xlsx بنجاح.', 'success');
       } catch (err) {
-        console.error('خطأ أثناء تصدير Excel:', err);
-        showToast('حدث خطأ أثناء إنشاء ملف Excel.', 'error');
+        console.error('Excel export error:', err);
+        showToast('حدث خطأ أثناء تصدير ملف Excel.', 'error');
       }
     }
 
     // =========================================================================
-    // الإشعارات وتأمين النصوص
+    // الإشعارات وتأمين المخرجات النصية
     // =========================================================================
     function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
+      const container = document.getElementById('toast-area');
       if (!container) return;
 
       const toast = document.createElement('div');
-      let styles = 'bg-pnu-tealDark text-white border-pnu-teal';
-      if (type === 'success') styles = 'bg-emerald-700 text-white border-emerald-500';
-      if (type === 'error') styles = 'bg-rose-700 text-white border-rose-500';
+      let themeClasses = 'bg-pnu-dark text-white border-pnu-brand';
+      if (type === 'success') themeClasses = 'bg-emerald-700 text-white border-emerald-500';
+      if (type === 'error') themeClasses = 'bg-rose-700 text-white border-rose-500';
 
-      toast.className = `pointer-events-auto rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold border shadow-lg animate-modal ${styles}`;
+      toast.className = `pointer-events-auto rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold border shadow-lg modal-anim ${themeClasses}`;
       toast.textContent = message;
-
       container.appendChild(toast);
 
       setTimeout(() => {
@@ -1671,8 +1933,8 @@
       }, 4000);
     }
 
-    function escapeHtml(str) {
-      return String(str ?? '')
+    function escapeHtml(value) {
+      return String(value ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
